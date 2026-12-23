@@ -1,5 +1,5 @@
 ---
-slug: "snow-leaf-animation"
+slug: snow-leaf-animation
 title: 霜叶 · 像素角色动画
 year: 2025
 type: 个人练习 / 同人像素
@@ -33,8 +33,6 @@ tools:
 credits:
   - name: 霜叶 / Arknights
     role: 角色原型（同人像素练习）
-  - name: 个人练习
-    role: 像素绘制 / 动画
 links: []
 outcome: 四个动作循环可以独立播放，并保留了原始 GIF 帧。
 ---

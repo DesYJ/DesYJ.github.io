@@ -1,5 +1,5 @@
 ---
-slug: "fffox"
+slug: fffox
 title: ffFox / 像素策略游戏
 year: 2025
 type: 机核 BOOOM GameJam / 2 人
@@ -34,8 +34,6 @@ tools:
 credits:
   - name: FrostMint
     role: 开发
-  - name: Des_YJ
-    role: 美术 / UI / 动画
   - name: 机核 GCORES
     role: BOOOM GameJam 平台
 links:

@@ -21,6 +21,13 @@
           url: '/admin/import/index.html',
           newTab: true,
         });
+        window.CMS.registerCustomPage({
+          id: 'content-review',
+          label: '内容确认',
+          icon: 'fact_check',
+          url: '/admin/review/index.html',
+          newTab: true,
+        });
       }
       window.CMS?.init();
     </script>

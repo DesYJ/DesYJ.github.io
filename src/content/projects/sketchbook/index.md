@@ -35,9 +35,6 @@ tools:
   - SAI2
   - Clip Studio Paint
   - 画世界
-credits:
-  - name: Des_YJ
-    role: 插画 / 练习
 outcome: 草稿与练习保留原始状态；其中 元大课程作业01 是这一组的封面。
 ---
 

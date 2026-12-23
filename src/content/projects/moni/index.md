@@ -1,5 +1,5 @@
 ---
-slug: "moni"
+slug: moni
 title: Moni / 独立 2D 平台跳跃练习
 year: 2026
 type: 个人项目 / Unity 2D
@@ -29,9 +29,6 @@ tools:
   - C#
   - Aseprite
   - Photoshop
-credits:
-  - name: Des_YJ
-    role: 策划 / 编程 / 美术 / 动画
 links: []
 outcome: 本地保留角色、背景、walk/jump 资源；当前页面展示的是资源与练习结果，不是完整游戏成片。
 ---

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>内容确认 · DesYJ Studio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0c0f;
+        --panel: #12141a;
+        --line: rgba(255, 255, 255, 0.12);
+        --line-strong: rgba(255, 255, 255, 0.22);
+        --text: #f2efe7;
+        --muted: #9aa1ab;
+        --dim: #6b737e;
+        --mint: #67e8c7;
+        --danger: #ff8f8f;
+        --amber: #fbbf24;
+        --blue: #8ec5ff;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+      body {
+        font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+        line-height: 1.6;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      a { color: var(--mint); }
+      .shell { max-width: 1180px; margin: 0 auto; padding: 28px 22px 70px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+      .brand { font: 700 18px/1 "Segoe UI", sans-serif; letter-spacing: -0.02em; }
+      .brand span { color: var(--mint); }
+      .back { color: var(--muted); text-decoration: none; font-size: 13px; border: 1px solid var(--line); padding: 7px 11px; }
+      .back:hover { color: var(--text); border-color: var(--line-strong); }
+      h1 { font-size: clamp(34px, 5vw, 58px); line-height: 0.96; letter-spacing: -0.055em; margin: 0 0 14px; }
+      .lede { color: var(--muted); max-width: 78ch; margin: 0 0 26px; font-size: 15px; }
+      .notice { border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.07); color: #f5d48a; padding: 12px 14px; margin: 0 0 22px; font-size: 13px; }
+      .notice[hidden] { display: none; }
+      .summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+      .stat { border: 1px solid var(--line); background: rgba(18, 20, 26, 0.88); padding: 16px; }
+      .stat span { display: block; font: 600 11px/1.2 "Consolas", monospace; color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase; }
+      .stat b { display: block; margin-top: 9px; font-size: 28px; line-height: 1; letter-spacing: -0.04em; }
+      .stat .of { color: var(--dim); font-size: 14px; font-weight: 400; letter-spacing: 0; }
+      .stat.is-done b { color: var(--mint); }
+      .stat.is-todo b { color: var(--amber); }
+      .toolbar { border: 1px solid var(--line); background: rgba(18, 20, 26, 0.88); padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+      .filter { border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+      .filter:hover { color: var(--text); border-color: var(--line-strong); }
+      .filter.is-active { background: var(--mint); color: #07100d; border-color: var(--mint); font-weight: 700; }
+      select, input[type="search"] { border: 1px solid var(--line); background: #0b0c0f; color: var(--text); padding: 9px 11px; font: inherit; font-size: 13px; }
+      input[type="search"] { flex: 1 1 220px; min-width: 160px; }
+      select:focus, input[type="search"]:focus { outline: 2px solid rgba(103, 232, 199, 0.55); outline-offset: 2px; border-color: var(--mint); }
+      .spacer { flex: auto; }
+      .ghost { border: 1px solid var(--line-strong); background: transparent; color: var(--text); padding: 9px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+      .ghost:hover { border-color: var(--mint); color: var(--mint); }
+      .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .row { display: grid; grid-template-columns: 34px 82px minmax(0, 1fr); gap: 14px; align-items: start; padding: 15px 4px; border-bottom: 1px solid var(--line); }
+      .row:hover { background: rgba(255, 255, 255, 0.025); }
+      .row.is-reviewed { opacity: 0.72; }
+      .check { position: relative; display: inline-flex; width: 22px; height: 22px; margin-top: 2px; }
+      .check input { position: absolute; inset: 0; margin: 0; width: 22px; height: 22px; accent-color: var(--mint); cursor: pointer; }
+      .type { border: 1px solid var(--line); color: var(--muted); font: 600 11px/1 "Consolas", monospace; padding: 6px 7px; letter-spacing: 0.08em; text-align: center; margin-top: 1px; }
+      .type.project { color: #ffb37a; border-color: rgba(255, 179, 122, 0.35); }
+      .type.note { color: #a7c7ff; border-color: rgba(167, 199, 255, 0.35); }
+      .type.role { color: #d8b4fe; border-color: rgba(216, 180, 254, 0.35); }
+      .type.page { color: var(--mint); border-color: rgba(103, 232, 199, 0.35); }
+      .row-title { font-size: 16px; font-weight: 650; }
+      .row-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 12px; margin-top: 3px; }
+      .row-path { color: var(--dim); font: 500 11px/1.4 "Consolas", monospace; margin-top: 5px; overflow-wrap: anywhere; }
+      .empty { border: 1px dashed var(--line-strong); color: var(--dim); padding: 34px; text-align: center; font-size: 13px; }
+      .status { min-height: 1.4em; font-size: 13px; color: var(--muted); margin-top: 14px; }
+      .status.is-error { color: var(--danger); }
+      .status.is-ok { color: var(--mint); }
+      .footnote { color: var(--dim); font-size: 12px; margin-top: 22px; }
+      @media (max-width: 900px) {
+        .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .row { grid-template-columns: 30px 72px minmax(0, 1fr); gap: 10px; }
+      }
+      @media (max-width: 560px) {
+        .shell { padding: 18px 14px 50px; }
+        .summary { grid-template-columns: 1fr 1fr; }
+        .row { grid-template-columns: 28px minmax(0, 1fr); }
+        .type { grid-column: 2; width: max-content; }
+        .row-body { grid-column: 2; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">DesYJ <span>/ Studio</span></div>
+        <a class="back" href="/admin/index.html">← 返回后台</a>
+      </header>
+
+      <h1>内容确认</h1>
+      <p class="lede">
+        每核对或改写过一页，就勾上。这里能看到哪些已经确认、哪些还没确认；每次勾选会直接写回本地内容文件。
+      </p>
+
+      <div id="serverNotice" class="notice" hidden>
+        这个面板需要先在本机运行 <code>pnpm dev</code>。线上静态后台只保留内容，不提供本地核对接口。
+      </div>
+
+      <div class="summary">
+        <div class="stat is-done"><span>已确认</span><b><span id="reviewedCount">-</span><span class="of"> / <span id="totalCount">-</span></span></b></div>
+        <div class="stat"><span>作品</span><b><span id="projectDone">-</span><span class="of"> / <span id="projectTotal">-</span></span></b></div>
+        <div class="stat"><span>Notes</span><b><span id="noteDone">-</span><span class="of"> / <span id="noteTotal">-</span></span></b></div>
+        <div class="stat"><span>职业页</span><b><span id="roleDone">-</span><span class="of"> / <span id="roleTotal">-</span></span></b></div>
+        <div class="stat"><span>页面</span><b><span id="pageDone">-</span><span class="of"> / <span id="pageTotal">-</span></span></b></div>
+      </div>
+
+      <div class="toolbar">
+        <button class="filter is-active" data-review="all" type="button">全部</button>
+        <button class="filter" data-review="unreviewed" type="button">未确认</button>
+        <button class="filter" data-review="reviewed" type="button">已确认</button>
+        <select id="typeFilter" aria-label="按类型筛选">
+          <option value="all">所有类型</option>
+          <option value="project">作品</option>
+          <option value="note">Notes</option>
+          <option value="role">职业页</option>
+          <option value="page">页面</option>
+        </select>
+        <input id="search" type="search" placeholder="搜索标题或路径…" aria-label="搜索标题或路径" />
+        <span class="spacer"></span>
+        <button class="ghost" id="refresh" type="button">刷新</button>
+      </div>
+
+      <ul class="list" id="list"></ul>
+      <div class="empty" id="empty" hidden>没有符合条件的页面。</div>
+      <div class="status" id="status" role="status"></div>
+
+      <p class="footnote">
+        勾选只代表“我已核对过这一页”，不会改变草稿/发布状态。修改内容后如果觉得需要重新确认，可以回来取消勾选。
+      </p>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const TYPE_LABELS = { project: '作品', note: 'Notes', role: '职业', page: '页面' };
+      const state = { items: [], counts: null, filter: 'all', type: 'all', search: '', ready: false };
+
+      function setStatus(text, type = '') {
+        const el = $('status');
+        el.textContent = text;
+        el.className = `status ${type ? `is-${type}` : ''}`;
+      }
+
+      function setCounts(counts) {
+        state.counts = counts;
+        const byType = counts?.byType ?? {};
+        $('reviewedCount').textContent = String(counts?.reviewed ?? 0);
+        $('totalCount').textContent = String(counts?.total ?? 0);
+        for (const [type, prefix] of [['project', 'project'], ['note', 'note'], ['role', 'role'], ['page', 'page']]) {
+          $(`${prefix}Done`).textContent = String(byType[type]?.reviewed ?? 0);
+          $(`${prefix}Total`).textContent = String(byType[type]?.total ?? 0);
+        }
+      }
+
+      function visibleItems() {
+        const query = state.search.trim().toLowerCase();
+        return state.items.filter((item) => {
+          if (state.filter === 'reviewed' && !item.reviewed) return false;
+          if (state.filter === 'unreviewed' && item.reviewed) return false;
+          if (state.type !== 'all' && item.type !== state.type) return false;
+          if (!query) return true;
+          return `${item.title} ${item.meta} ${item.path}`.toLowerCase().includes(query);
+        });
+      }
+
+      function render() {
+        const list = $('list');
+        const items = visibleItems();
+        list.replaceChildren();
+
+        for (const item of items) {
+          const li = document.createElement('li');
+          li.className = `row${item.reviewed ? ' is-reviewed' : ''}`;
+
+          const check = document.createElement('label');
+          check.className = 'check';
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          input.checked = item.reviewed;
+          input.setAttribute('aria-label', `确认 ${item.title}`);
+          input.addEventListener('change', async () => {
+            const next = input.checked;
+            input.disabled = true;
+            try {
+              const response = await fetch('/api/review/toggle', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: item.type, id: item.id, reviewed: next }),
+              });
+              const data = await readJson(response);
+              item.reviewed = data.reviewed;
+              setCounts(countReviewItems(state.items));
+              setStatus(`${next ? '已确认' : '已取消确认'}：${item.title}`, 'ok');
+              render();
+            } catch (error) {
+              input.checked = !next;
+              input.disabled = false;
+              setStatus(error.message, 'error');
+            }
+          });
+          check.append(input);
+
+          const type = document.createElement('span');
+          type.className = `type ${item.type}`;
+          type.textContent = TYPE_LABELS[item.type] || item.type;
+
+          const body = document.createElement('div');
+          body.className = 'row-body';
+          const title = document.createElement('div');
+          title.className = 'row-title';
+          title.textContent = item.title;
+          const meta = document.createElement('div');
+          meta.className = 'row-meta';
+          if (item.meta) {
+            const metaText = document.createElement('span');
+            metaText.textContent = item.meta;
+            meta.append(metaText);
+          }
+          const badge = document.createElement('span');
+          badge.textContent = item.reviewed ? '已确认' : '未确认';
+          badge.style.color = item.reviewed ? 'var(--mint)' : 'var(--amber)';
+          meta.append(badge);
+          const pathText = document.createElement('div');
+          pathText.className = 'row-path';
+          pathText.textContent = item.path;
+          body.append(title, meta, pathText);
+
+          li.append(check, type, body);
+          list.append(li);
+        }
+
+        $('empty').hidden = items.length > 0;
+      }
+
+      function countReviewItems(items) {
+        const counts = { total: items.length, reviewed: 0, unreviewed: 0, byType: {} };
+        for (const item of items) {
+          const bucket = counts.byType[item.type] || { total: 0, reviewed: 0 };
+          bucket.total += 1;
+          if (item.reviewed) {
+            bucket.reviewed += 1;
+            counts.reviewed += 1;
+          } else {
+            counts.unreviewed += 1;
+          }
+          counts.byType[item.type] = bucket;
+        }
+        return counts;
+      }
+
+      async function readJson(response) {
+        const text = await response.text();
+        let data;
+        try { data = JSON.parse(text); } catch { throw new Error(text.slice(0, 180) || `HTTP ${response.status}`); }
+        if (!response.ok || data.ok === false) throw new Error(data.error || `HTTP ${response.status}`);
+        return data;
+      }
+
+      async function load() {
+        setStatus('读取内容状态中…');
+        try {
+          const response = await fetch('/api/review/list');
+          const data = await readJson(response);
+          state.items = data.items ?? [];
+          setCounts(data.counts ?? countReviewItems(state.items));
+          state.ready = true;
+          render();
+          setStatus('');
+        } catch (error) {
+          setStatus(error.message, 'error');
+        }
+      }
+
+      async function checkServer() {
+        let ok = false;
+        try {
+          const response = await fetch('/api/review/health');
+          ok = response.ok && (await response.json()).ok === true;
+        } catch {
+          ok = false;
+        }
+        $('serverNotice').hidden = ok;
+        if (!ok) {
+          $('list').hidden = true;
+          $('empty').hidden = true;
+          setStatus('请先在项目根目录运行 pnpm dev。', 'error');
+        }
+        return ok;
+      }
+
+      for (const button of document.querySelectorAll('[data-review]')) {
+        button.addEventListener('click', () => {
+          state.filter = button.dataset.review;
+          for (const item of document.querySelectorAll('[data-review]')) item.classList.toggle('is-active', item === button);
+          render();
+        });
+      }
+      $('typeFilter').addEventListener('change', (event) => {
+        state.type = event.target.value;
+        render();
+      });
+      $('search').addEventListener('input', (event) => {
+        state.search = event.target.value;
+        render();
+      });
+      $('refresh').addEventListener('click', load);
+
+      checkServer().then((ok) => { if (ok) load(); });
+    </script>
+  </body>
+</html>

@@ -41,9 +41,6 @@ tools:
   - Photoshop
   - AI 辅助工具
   - 完美像素比例统一工具
-credits:
-  - name: Des_YJ
-    role: 像素修复 / 角色设计
 ---
 
 ## 项目

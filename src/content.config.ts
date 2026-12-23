@@ -28,6 +28,7 @@ const roles = defineCollection({
     capabilities: z.array(z.string()).default([]),
     projectOrder: z.array(reference('projects')).default([]),
     status: statusSchema,
+    reviewed: z.boolean().default(false),
   }),
 });
 
@@ -40,6 +41,7 @@ const projects = defineCollection({
       year: z.number().int(),
       type: z.string(),
       status: statusSchema,
+      reviewed: z.boolean().default(false),
       featured: z.boolean().default(false),
       order: z.number().int().default(0),
       roles: z.array(reference('roles')).min(1),
@@ -98,6 +100,7 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     status: statusSchema,
+    reviewed: z.boolean().default(false),
     legacy: z.boolean().default(false),
     legacyPath: z.string().optional(),
     tags: z.array(z.string()).default([]),
@@ -213,6 +216,7 @@ const pages = defineCollection({
     slug: z.string(),
     title: z.string(),
     description: z.string().optional(),
+    reviewed: z.boolean().default(false),
     sections: z.array(sectionSchema).default([]),
   }),
 });

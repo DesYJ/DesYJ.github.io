@@ -37,9 +37,7 @@ tools:
   - 豆包与Nano_banana
 credits:
   - name: 建筑自证记 项目组
-    role: 广东省计算机设计大赛
-  - name: Des_YJ
-    role: 前端 UI / 美术风格 / 动画
+    role: 项目团队
 outcome: 本页使用项目 UI、角色与场景资源，不包含完整 Unity 源工程。
 ---
 

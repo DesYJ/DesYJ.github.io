@@ -32,9 +32,7 @@ tools:
   - Spine
 credits:
   - name: ProjectForge 项目组
-    role: Unity 游戏项目
-  - name: Des_YJ
-    role: UI / 角色与场景美术
+    role: 项目团队
 outcome: 本地有可运行构建、4K 主页面与 360+ 张 UI/角色/场景资源；尚未把全部分支细节公开。
 ---
 

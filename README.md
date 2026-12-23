@@ -68,6 +68,7 @@ gh auth refresh -h github.com -s workflow
 - 真实项目首版来自本地已有工程（详见 [docs/content-inventory.md](docs/content-inventory.md)），上线前建议本人复核措辞和授权。
 - 当前作品重心是真实插画（桃瑞斯商单、太刀使商单、Фростлиф 等）和角色/游戏项目；ComfyUI 项目封面已改为工作流库信息图，AI 输出图在项目页标注为 AI 生成。
 - PSD/Figma 导入是本地工具：先 `pnpm dev`，再打开 `/admin/import/index.html`，或点后台顶部的上传图标。它生成 Notes 草稿，不会发布，也不会还原整页布局。
+- 内容确认面板也是本地工具：先 `pnpm dev`，打开 `/admin/review/index.html` 或点后台的 checklist 图标。每个作品/Note/职业页/页面可在 `内容已确认` 字段标记；线上后台可直接改字段，但没有汇总面板。
 - `K:\zyj\ae\霜叶padro_AME\5渲染.mp4` 有用户指出的图像变形问题，暂未公开；本地保留 AE 工程和静帧，等修好后或确认可标注展示时再加。
 
 ## 素材与署名

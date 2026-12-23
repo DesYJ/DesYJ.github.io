@@ -1,5 +1,5 @@
 ---
-slug: "ooo"
+slug: ooo
 title: 口口口 / 2D 平台解谜
 year: 2026
 type: UGDAP 实训 / 团队
@@ -33,9 +33,7 @@ tools:
   - Photoshop
 credits:
   - name: 口口口 项目组
-    role: UGDAP 第二期实训
-  - name: Des_YJ
-    role: 前端 UI / 美术风格 / 角色动画
+    role: 项目团队
 links: []
 outcome: 本地保留可运行构建、角色切片和场景资源；本页封面来自本地构建启动画面。
 ---

@@ -1,5 +1,6 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { parse as parseYaml } from 'yaml';
 import { DesignImportError, listFigmaFrames, parseFigmaFrame, parsePsd } from './parse-design.mjs';
 
 const MAX_BODY = 250 * 1024 * 1024;
@@ -143,6 +144,190 @@ async function writeNote(note) {
   return { slug, notePath: path.relative(process.cwd(), notePath).replaceAll('\\', '/') };
 }
 
+const REVIEW_TYPES = {
+  project: { dir: 'projects', label: '作品' },
+  note: { dir: 'notes', label: 'Notes' },
+  role: { dir: 'roles', label: '职业' },
+  page: { dir: 'pages', label: '页面' },
+};
+
+function frontmatterOf(raw) {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match) return null;
+  const data = parseYaml(match[1]) ?? {};
+  return { data, body: raw.slice(match[0].length) };
+}
+
+function reviewMarkdownReviewed(raw, reviewed) {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match) throw new DesignImportError('这个文件没有 YAML frontmatter。');
+  let frontmatter = match[1]
+    .split(/\r?\n/)
+    .filter((line) => !/^reviewed\s*:/.test(line))
+    .join('\n');
+  if (reviewed) frontmatter = `${frontmatter}\nreviewed: true`;
+  return `---\n${frontmatter}\n---\n${raw.slice(match[0].length)}`;
+}
+
+function safeReviewId(value) {
+  const id = typeof value === 'string' ? value.trim() : '';
+  if (!id || id.includes('/') || id.includes('\\') || id.includes('..') || !SLUG_RE.test(id)) {
+    throw new DesignImportError('条目 ID 不合法。');
+  }
+  return id;
+}
+
+async function readReviewItems() {
+  const items = [];
+  const base = path.join(process.cwd(), 'src', 'content');
+
+  for (const type of ['project', 'note', 'role', 'page']) {
+    const { dir } = REVIEW_TYPES[type];
+    let entries = [];
+    try {
+      entries = await fs.readdir(path.join(base, dir), { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      if (type === 'project' || type === 'note') {
+        if (!entry.isDirectory()) continue;
+        const file = path.join(base, dir, entry.name, 'index.md');
+        let raw;
+        try {
+          raw = await fs.readFile(file, 'utf8');
+        } catch {
+          continue;
+        }
+        const parsed = frontmatterOf(raw);
+        if (!parsed) continue;
+        const data = parsed.data;
+        items.push({
+          type,
+          collection: dir,
+          id: data.slug || entry.name,
+          title: data.title || entry.name,
+          meta: type === 'project'
+            ? [data.type, data.year].filter(Boolean).join(' · ')
+            : String(data.date ?? '').slice(0, 10),
+          reviewed: data.reviewed === true,
+          path: path.relative(process.cwd(), file).replaceAll('\\', '/'),
+        });
+      } else if (type === 'role') {
+        if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+        const file = path.join(base, dir, entry.name);
+        let raw;
+        try {
+          raw = await fs.readFile(file, 'utf8');
+        } catch {
+          continue;
+        }
+        const parsed = frontmatterOf(raw);
+        if (!parsed) continue;
+        const data = parsed.data;
+        items.push({
+          type,
+          collection: dir,
+          id: data.slug || entry.name.replace(/\.md$/, ''),
+          title: data.name || entry.name,
+          meta: data.englishName || '',
+          reviewed: data.reviewed === true,
+          path: path.relative(process.cwd(), file).replaceAll('\\', '/'),
+        });
+      } else if (type === 'page') {
+        if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+        const file = path.join(base, dir, entry.name);
+        let data;
+        try {
+          data = JSON.parse(await fs.readFile(file, 'utf8'));
+        } catch {
+          continue;
+        }
+        items.push({
+          type,
+          collection: dir,
+          id: data.slug || entry.name.replace(/\.json$/, ''),
+          title: data.title || entry.name,
+          meta: entry.name,
+          reviewed: data.reviewed === true,
+          path: path.relative(process.cwd(), file).replaceAll('\\', '/'),
+        });
+      }
+    }
+  }
+
+  const typeOrder = { project: 0, note: 1, role: 2, page: 3 };
+  items.sort((a, b) => {
+    const type = typeOrder[a.type] - typeOrder[b.type];
+    if (type !== 0) return type;
+    return a.title.localeCompare(b.title, 'zh-CN');
+  });
+  return items;
+}
+
+function countReviewItems(items) {
+  const counts = { total: items.length, reviewed: 0, unreviewed: 0, byType: {} };
+  for (const item of items) {
+    const bucket = counts.byType[item.type] || { total: 0, reviewed: 0 };
+    bucket.total += 1;
+    if (item.reviewed) {
+      bucket.reviewed += 1;
+      counts.reviewed += 1;
+    } else {
+      counts.unreviewed += 1;
+    }
+    counts.byType[item.type] = bucket;
+  }
+  return counts;
+}
+
+function reviewJsonReviewed(raw, reviewed) {
+  if (reviewed) {
+    if (/^[ \t]*"reviewed"\s*:/m.test(raw)) {
+      return raw.replace(/^([ \t]*"reviewed"\s*:\s*)(true|false)/m, '$1true');
+    }
+    const match = raw.match(/^([ \t]*\{)(\r?\n)?/);
+    if (!match) throw new DesignImportError('这个 JSON 文件无法添加 reviewed 字段。');
+    const newline = match[2] === '\r\n' ? '\r\n' : '\n';
+    return raw.replace(/^([ \t]*\{)(\r?\n)?/, (whole, brace, lineBreak) => `${brace}${lineBreak || newline}  "reviewed": true,${newline}`);
+  }
+  const removed = raw.replace(/^[ \t]*"reviewed"\s*:\s*(?:true|false),?[ \t]*\r?\n/m, '');
+  if (removed !== raw) return removed;
+  if (!/"reviewed"\s*:/.test(raw)) return raw;
+  const data = JSON.parse(raw);
+  delete data.reviewed;
+  return `${JSON.stringify(data, null, 2)}\n`;
+}
+
+async function setReviewed(type, rawId, reviewed) {
+  const config = REVIEW_TYPES[type];
+  if (!config) throw new DesignImportError('不支持的条目类型。');
+  const id = safeReviewId(rawId);
+  const base = path.join(process.cwd(), 'src', 'content', config.dir);
+  let file;
+  if (type === 'project' || type === 'note') {
+    file = path.join(base, id, 'index.md');
+  } else if (type === 'role') {
+    file = path.join(base, `${id}.md`);
+  } else {
+    file = path.join(base, `${id}.json`);
+  }
+
+  let raw;
+  try {
+    raw = await fs.readFile(file, 'utf8');
+  } catch {
+    throw new DesignImportError('没有找到这个条目。');
+  }
+
+  if (type === 'page') {
+    await fs.writeFile(file, reviewJsonReviewed(raw, reviewed), 'utf8');
+  } else {
+    await fs.writeFile(file, reviewMarkdownReviewed(raw, reviewed), 'utf8');
+  }
+  return { type, id, reviewed, path: path.relative(process.cwd(), file).replaceAll('\\', '/') };
+}
+
 async function handle(req, res) {
   const url = new URL(req.url ?? '/', 'http://127.0.0.1');
   const route = url.pathname;
@@ -184,12 +369,27 @@ async function handle(req, res) {
     return sendJson(res, 200, { ok: true, ...result });
   }
 
+  if (route === '/api/review/health' && req.method === 'GET') {
+    return sendJson(res, 200, { ok: true, local: true });
+  }
+
+  if (route === '/api/review/list' && req.method === 'GET') {
+    const items = await readReviewItems();
+    return sendJson(res, 200, { ok: true, items, counts: countReviewItems(items) });
+  }
+
+  if (route === '/api/review/toggle' && req.method === 'POST') {
+    const { type, id, reviewed } = await readJson(req);
+    const result = await setReviewed(type, id, reviewed === true);
+    return sendJson(res, 200, { ok: true, ...result });
+  }
+
   return sendJson(res, 404, { ok: false, error: 'Not found' });
 }
 
 export function designImportMiddleware() {
   return async function designImport(req, res, next) {
-    if (!req.url?.startsWith('/api/design-import')) return next();
+    if (!req.url?.startsWith('/api/design-import') && !req.url?.startsWith('/api/review')) return next();
     try {
       await handle(req, res);
     } catch (error) {
@@ -197,7 +397,7 @@ export function designImportMiddleware() {
       if (!res.headersSent) {
         sendJson(res, error instanceof DesignImportError ? 400 : 500, {
           ok: false,
-          error: error instanceof DesignImportError ? error.message : '导入失败，请查看本地终端日志。',
+          error: error instanceof DesignImportError ? error.message : '本地操作失败，请查看终端日志。',
         });
       }
     }

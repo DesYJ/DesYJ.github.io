@@ -46,6 +46,7 @@ collections:
         options:
           - { label: 草稿（不公开）, value: draft }
           - { label: 已发布, value: published }
+      - { name: reviewed, label: 内容已确认, widget: boolean, default: false, hint: '你核对或改写过这一页，就勾上；之后可在“内容确认”面板统一查看。' }
       - { name: featured, label: 首页精选, widget: boolean, default: false }
       - { name: order, label: 排序（越小越前）, widget: number, value_type: int, default: 0 }
       - name: roles
@@ -74,7 +75,7 @@ collections:
             display_fields: [name]
             required: true
           - { name: summary, label: 简介, widget: text, required: true }
-      - { name: body, label: 项目正文, widget: markdown, required: false }
+      - { name: body, label: 项目正文（Markdown）, widget: markdown, required: false, hint: '支持 Markdown；可以写项目背景、我负责的部分、过程、结果与限制。不要只重复 summary。' }
       - name: gallery
         label: 画廊
         widget: list
@@ -87,13 +88,14 @@ collections:
           - { name: caption, label: 图注, widget: string, required: false }
       - { name: tools, label: 工具, widget: list, required: false, default: [] }
       - name: credits
-        label: 参与与素材
+        label: 团队与素材
         widget: list
         required: false
         collapsed: true
+        hint: '只写协作者、项目组、素材来源和工具；不需要把自己写进去，职业页会显示你的职责。'
         fields:
           - { name: name, label: 名称, widget: string, required: true }
-          - { name: role, label: 角色/说明, widget: string, required: true }
+          - { name: role, label: 身份 / 说明, widget: string, required: true }
       - name: links
         label: 外部链接
         widget: list
@@ -156,12 +158,13 @@ collections:
         options:
           - { label: 草稿（不公开）, value: draft }
           - { label: 已发布, value: published }
+      - { name: reviewed, label: 内容已确认, widget: boolean, default: false, hint: '你核对或改写过这篇 Note，就勾上。' }
       - { name: legacy, label: 旧站存档, widget: boolean, default: false }
       - { name: legacyPath, label: 旧 URL 路径, widget: string, required: false, hint: 例如 /2025/03/17/sucklood/，只有迁移文章需要。 }
       - { name: tags, label: 标签, widget: list, required: false, default: [] }
       - { name: excerpt, label: 摘要, widget: text, required: true }
       - { name: cover, label: 封面图（可选）, widget: image, required: false }
-      - { name: body, label: 正文, widget: markdown, required: true }
+      - { name: body, label: 正文（Markdown）, widget: markdown, required: true, hint: '支持 Markdown；可以分节、写长文、插入图片。' }
 
   - name: roles
     label: 职业
@@ -212,6 +215,7 @@ collections:
         options:
           - { label: 草稿（不公开）, value: draft }
           - { label: 已发布, value: published }
+      - { name: reviewed, label: 内容已确认, widget: boolean, default: false, hint: '你核对或改写过这个职业页，就勾上。' }
 
   - name: pages
     label: 页面
@@ -227,6 +231,7 @@ collections:
       - { name: slug, label: URL 标识, widget: string, required: true, readonly: true }
       - { name: title, label: 页面标题, widget: string, required: true }
       - { name: description, label: SEO 描述, widget: text, required: false }
+      - { name: reviewed, label: 内容已确认, widget: boolean, default: false, hint: '你核对或改写过这个页面，就勾上。' }
       - name: sections
         label: 页面区块
         widget: list

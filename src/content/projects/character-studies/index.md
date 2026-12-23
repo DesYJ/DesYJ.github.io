@@ -1,5 +1,5 @@
 ---
-slug: "character-studies"
+slug: character-studies
 title: 角色练习 / 色彩与造型
 year: 2025
 type: 个人练习
@@ -23,9 +23,6 @@ tools:
   - Photoshop
   - 角色设计
   - 数字绘画
-credits:
-  - name: 个人练习
-    role: 角色设计 / 绘制
 links: []
 outcome: 保留了从草图到完成度更高的角色立绘的不同状态，作为色彩和造型练习的记录。
 ---

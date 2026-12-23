@@ -1,5 +1,5 @@
 ---
-slug: "attention-tray-ui"
+slug: attention-tray-ui
 title: 注意力账本 AttentionTray
 year: 2026
 type: 个人项目
@@ -33,9 +33,6 @@ tools:
   - WPF
   - WinForms
   - Windows
-credits:
-  - name: 个人项目
-    role: 设计 / 开发
 links: []
 outcome: 把“时间去哪了”从模糊感受变成可查看、可分类、可回看的桌面工具。
 ---

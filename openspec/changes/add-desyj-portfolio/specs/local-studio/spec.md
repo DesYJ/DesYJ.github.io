@@ -79,6 +79,25 @@
 - **WHEN** 用户提供 Figma 文件链接、只读 token 并选择画板
 - **THEN** 系统提取文字与图片填充，保存为 Notes 草稿，token 不进入仓库或浏览器存储
 
+### Requirement: 内容确认标记
+
+作品、Notes、职业页和页面 SHALL 支持 `reviewed` 布尔字段，用于记录用户是否核对或改写过该页。本地后台 SHALL 提供内容确认面板，列出每类条目的确认状态并允许切换；标记 SHALL NOT 改变发布状态。
+
+#### Scenario: 标记一个项目已确认
+
+- **WHEN** 用户在内容确认面板勾选一个作品
+- **THEN** 对应 Markdown 写入 `reviewed: true`，刷新后仍显示已确认
+
+#### Scenario: 只看未确认
+
+- **WHEN** 用户切换到“未确认”筛选
+- **THEN** 面板只显示 `reviewed` 不为 true 的条目
+
+#### Scenario: 线上后台标记
+
+- **WHEN** 用户在线上后台打开一个作品并勾选“内容已确认”
+- **THEN** 该作品保存 `reviewed: true`；面板汇总功能仍只在本地 `pnpm dev` 可用
+
 ### Requirement: 保存前校验
 
 后台 SHALL 在保存前校验必填字段、slug 唯一性、有效职业引用和日期格式；校验失败时 SHALL 阻止保存并指出出错字段。

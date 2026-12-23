@@ -42,8 +42,6 @@ credits:
     role: 商业委托
   - name: 霜叶 / 明日方舟
     role: 同人角色原型
-  - name: Des_YJ
-    role: 插画 / 角色设计
 outcome: 7 张代表插画已整理进项目；商业委托与同人作品保留委托方/原型署名。
 ---
 

@@ -1,5 +1,5 @@
 ---
-slug: "vroid-knight"
+slug: vroid-knight
 title: VRoid 剑士 / 角色建模与材质
 year: 2026
 type: 个人项目
@@ -25,9 +25,6 @@ tools:
   - VRoid
   - 角色贴图
   - VRM
-credits:
-  - name: 个人项目
-    role: 角色制作 / 贴图整理
 links: []
 outcome: 恢复了一个可继续编辑的 VRoid 角色工程，并保留了正反面预览。
 ---
