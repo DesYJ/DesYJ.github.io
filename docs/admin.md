@@ -83,3 +83,13 @@
 ## 设计稿
 
 后台不会解析 PSD/Figma。设计稿放到 `docs/design-references/` 后，由开发者转成新的组件或 `variant`；转好之后，后台才会出现新的可选项。
+
+## 已验证与未自动化项
+
+2026-12-23 在本地生产构建上验证：
+
+- `/admin/index.html` 登录页可见，Sveltia 主包和 chunks 全部从本地加载，无 404。
+- 使用本机 `gh` 令牌在 GitHub 模式下读取 `rebuild/astro` 分支成功：7 个作品、7 篇 Notes、6 个职业、3 个页面、1 个站点设置。
+- 后台“新建 Note”表单和字段加载正常。
+
+本地文件夹选择（`showDirectoryPicker`）需要真实 Chromium 窗口，无法在无头自动化里完成；GitHub 模式的写入保存也留在人工验收，不在本次自动化里提交测试内容。

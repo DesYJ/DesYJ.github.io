@@ -20,6 +20,8 @@ pnpm dev
 - 完整验证：`pnpm verify`
 - 本地预览生产构建：`pnpm build && pnpm preview`
 
+`pnpm-workspace.yaml` 将 `minimumReleaseAge` 设为 `0`，因为 Astro 7.4.x 的部分 Shiki 依赖发布时间较新；CI 安装的是已提交并审查过的 lockfile。升级依赖时请人工检查变更。
+
 后台的两种工作模式、GitHub 令牌权限和保存语义见 [docs/admin.md](docs/admin.md)。
 
 ## 内容放在哪里
