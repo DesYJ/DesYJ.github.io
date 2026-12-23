@@ -1,0 +1,8 @@
+packages:
+  - .
+
+# CI installs the committed, reviewed lockfile. Astro 7.4.x and its Shiki
+# dependencies can be newer than pnpm's default 24-hour release-age gate, so
+# disable that gate for reproducible frozen installs. Remove this setting when
+# upgrading dependencies with a manual review.
+minimumReleaseAge: 0
