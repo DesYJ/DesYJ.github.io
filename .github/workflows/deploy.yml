@@ -117,6 +117,7 @@ jobs:
             "https://desyj.github.io/rss.xml"
             "https://desyj.github.io/sitemap-index.xml"
             "https://desyj.github.io/admin/index.html"
+            "https://desyj.github.io/admin/import/index.html"
           )
 
           for url in "${urls[@]}"; do

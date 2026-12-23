@@ -25,6 +25,8 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "ag-psd": "^34.2.8",
     "astro": "7.4.1"
   },
   "devDependencies": {

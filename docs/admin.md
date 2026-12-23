@@ -80,9 +80,20 @@
 
 自托管是为了后台在离线或中国网络下也能加载；升级前先在本地分支验证。
 
+## PSD / Figma 导入 Notes
+
+后台顶部的上传图标会打开本地导入页（也可以直接访问 `/admin/import/index.html`）。它只在 `pnpm dev` 本地开发服务器上工作：
+
+- **PSD**：读取可编辑文字图层，字号最大的文字作为标题；其余文字按位置生成段落；PSD 合成图作为草稿封面。栅格化文字无法还原，图片图层当前只作为封面/预览，不自动拆进正文。
+- **Figma**：输入文件链接和只读 token，选择画板后读取文字和图片；图片按位置插进正文。token 只在本次请求里发送，不保存。
+- 解析结果先保存为 Notes **草稿**；不会自动发布，也不会还原整页布局。保存位置是 `src/content/notes/<slug>/index.md`。
+- 线上静态后台没有解析接口，会显示“需要 `pnpm dev`”的提示。
+
+详见 [design-import.md](design-import.md)。
+
 ## 设计稿
 
-后台不会解析 PSD/Figma。设计稿放到 `docs/design-references/` 后，由开发者转成新的组件或 `variant`；转好之后，后台才会出现新的可选项。
+设计稿仍可以放到 `docs/design-references/`，由开发者转成新的组件或 `variant`；导入工具只负责 Note 正文，不负责整页设计还原。
 
 ## 已验证与未自动化项
 
@@ -91,5 +102,6 @@
 - `/admin/index.html` 登录页可见，Sveltia 主包和 chunks 全部从本地加载，无 404。
 - 使用本机 `gh` 令牌在 GitHub 模式下读取 `rebuild/astro` 分支成功；当前为 17 个作品、7 篇 Notes、7 个职业、3 个页面、1 个站点设置。
 - 后台“新建 Note”表单和字段加载正常。
+- 2026-12-23 本地验证了 PSD 导入：`班服2.psd` 解析出 4 个文字图层，生成草稿后保存为 `src/content/notes/qa-design-import-test/index.md`，随后删除测试稿。导入页的 Figma 解析用 mock API 验证了画板列表、文字顺序和图片下载路径。
 
 本地文件夹选择（`showDirectoryPicker`）需要真实 Chromium 窗口，无法在无头自动化里完成；GitHub 模式的写入保存也留在人工验收，不在本次自动化里提交测试内容。

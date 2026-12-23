@@ -56,7 +56,7 @@ gh auth refresh -h github.com -s workflow
 
 视觉方向是 Night Gallery：深色舞台、纸白作品画框、每个职业一个强调色。颜色、字体、间距、组件和动效约定见 [docs/design-system.md](docs/design-system.md)。
 
-后台只做结构化排版：增删、排序 section，切换预设变体，编辑字段和媒体。它**不做**任意像素级拖拽，也**不会**自动解析 PSD/Figma。新设计稿需要先转成组件或变体，再在后台出现。
+后台只做结构化排版：增删、排序 section，切换预设变体，编辑字段和媒体。它**不做**任意像素级拖拽；PSD/Figma 解析现在通过本地 `pnpm dev` 的导入工具，把文字和图片提取为 **Notes 草稿**，不还原整页布局。详见 [docs/design-import.md](docs/design-import.md)。
 
 ## 已知限制
 
@@ -67,6 +67,7 @@ gh auth refresh -h github.com -s workflow
 - 首页/About 的默认分享图和 OG 画框已停用；等你确定新的分享图后再填 `site.ogImage`。项目页仍使用各自封面。
 - 真实项目首版来自本地已有工程（详见 [docs/content-inventory.md](docs/content-inventory.md)），上线前建议本人复核措辞和授权。
 - 当前作品重心是真实插画（桃瑞斯商单、太刀使商单、Фростлиф 等）和角色/游戏项目；ComfyUI 项目封面已改为工作流库信息图，AI 输出图在项目页标注为 AI 生成。
+- PSD/Figma 导入是本地工具：先 `pnpm dev`，再打开 `/admin/import/index.html`，或点后台顶部的上传图标。它生成 Notes 草稿，不会发布，也不会还原整页布局。
 - `K:\zyj\ae\霜叶padro_AME\5渲染.mp4` 有用户指出的图像变形问题，暂未公开；本地保留 AE 工程和静帧，等修好后或确认可标注展示时再加。
 
 ## 素材与署名

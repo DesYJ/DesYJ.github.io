@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>导入 PSD / Figma · DesYJ Studio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0c0f;
+        --panel: #12141a;
+        --line: rgba(255, 255, 255, 0.12);
+        --line-strong: rgba(255, 255, 255, 0.22);
+        --text: #f2efe7;
+        --muted: #9aa1ab;
+        --dim: #6b737e;
+        --mint: #67e8c7;
+        --danger: #ff8f8f;
+        --amber: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+      body {
+        font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+        line-height: 1.6;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      a { color: var(--mint); }
+      .shell { max-width: 1180px; margin: 0 auto; padding: 28px 22px 70px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+      .brand { font: 700 18px/1 "Segoe UI", sans-serif; letter-spacing: -0.02em; }
+      .brand span { color: var(--mint); }
+      .back { color: var(--muted); text-decoration: none; font-size: 13px; border: 1px solid var(--line); padding: 7px 11px; }
+      .back:hover { color: var(--text); border-color: var(--line-strong); }
+      h1 { font-size: clamp(32px, 5vw, 56px); line-height: 0.96; letter-spacing: -0.055em; margin: 0 0 14px; max-width: 18ch; }
+      .lede { color: var(--muted); max-width: 75ch; margin: 0 0 28px; font-size: 15px; }
+      .notice { border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.07); color: #f5d48a; padding: 12px 14px; margin: 0 0 22px; font-size: 13px; }
+      .notice[hidden] { display: none; }
+      .layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
+      .panel { border: 1px solid var(--line); background: rgba(18, 20, 26, 0.88); backdrop-filter: blur(8px); padding: 22px; }
+      .panel h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--mint); margin: 0 0 18px; font-family: "Consolas", monospace; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+      .tab { border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 9px 14px; cursor: pointer; font: inherit; font-size: 13px; }
+      .tab.is-active { color: var(--bg); background: var(--mint); border-color: var(--mint); font-weight: 700; }
+      .field { display: grid; gap: 7px; margin-bottom: 14px; }
+      label { color: var(--dim); font: 600 11px/1.2 "Consolas", monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+      input, select, textarea {
+        width: 100%; border: 1px solid var(--line); background: #0b0c0f; color: var(--text);
+        padding: 10px 12px; font: inherit; font-size: 14px; border-radius: 0;
+      }
+      textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
+      textarea.body { min-height: 340px; font-family: "Consolas", "Microsoft YaHei", monospace; font-size: 13px; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid rgba(103, 232, 199, 0.55); outline-offset: 2px; border-color: var(--mint); }
+      input[type="file"] { padding: 9px; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      button.primary {
+        border: 0; background: var(--mint); color: #07100d; font: 750 14px/1 "Segoe UI", sans-serif;
+        padding: 13px 18px; cursor: pointer;
+      }
+      button.primary:disabled { opacity: 0.45; cursor: wait; }
+      button.ghost { border: 1px solid var(--line-strong); background: transparent; color: var(--text); padding: 11px 14px; cursor: pointer; font: inherit; font-size: 13px; }
+      button.ghost:hover { border-color: var(--mint); color: var(--mint); }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+      .status { font-size: 13px; color: var(--muted); min-height: 1.4em; }
+      .status.is-error { color: var(--danger); }
+      .status.is-ok { color: var(--mint); }
+      .hint { color: var(--dim); font-size: 12px; margin: -4px 0 12px; }
+      .result { min-height: 300px; }
+      .empty { border: 1px dashed var(--line-strong); color: var(--dim); padding: 28px; text-align: center; font-size: 13px; }
+      .preview { border: 1px solid var(--line); background: #0b0c0f; margin-bottom: 16px; }
+      .preview img { display: block; width: 100%; max-height: 360px; object-fit: contain; }
+      .warnings { border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.06); padding: 12px 14px; margin: 0 0 16px; }
+      .warnings p { margin: 0; color: #e6c678; font-size: 12px; }
+      .warnings p + p { margin-top: 6px; }
+      .meta { color: var(--dim); font: 500 12px/1.6 "Consolas", monospace; margin: 0 0 14px; }
+      .saved { border: 1px solid rgba(103, 232, 199, 0.4); background: rgba(103, 232, 199, 0.07); padding: 14px; color: var(--mint); font-size: 13px; margin-top: 14px; }
+      .saved[hidden] { display: none; }
+      .footer-note { margin-top: 28px; color: var(--dim); font-size: 12px; }
+      @media (max-width: 860px) {
+        .layout { grid-template-columns: 1fr; }
+        .shell { padding: 20px 16px 50px; }
+        .row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">DesYJ <span>/ Studio</span></div>
+        <a class="back" href="/admin/index.html">← 返回后台</a>
+      </header>
+
+      <h1>设计稿 → 博客草稿</h1>
+      <p class="lede">
+        从 PSD 或 Figma 画板提取标题、段落和图片，生成一条 Notes 草稿；保存后再到后台继续编辑。
+        当前重点解析 <strong>Note 正文</strong>，不会重画整页布局。
+      </p>
+
+      <div id="serverNotice" class="notice" hidden>
+        这个页面需要先在本机运行 <code>pnpm dev</code>；解析接口只在本地开发服务器可用，线上静态站不提供导入。
+      </div>
+
+      <div class="layout">
+        <section class="panel">
+          <h2>01 / 选择设计稿</h2>
+
+          <div class="tabs" role="tablist" aria-label="设计稿类型">
+            <button class="tab is-active" id="tabPsd" type="button" role="tab" aria-selected="true">PSD 文件</button>
+            <button class="tab" id="tabFigma" type="button" role="tab" aria-selected="false">Figma 链接</button>
+          </div>
+
+          <div id="psdPanel">
+            <div class="field">
+              <label for="psdFile">Photoshop PSD</label>
+              <input id="psdFile" type="file" accept=".psd,.psb,image/vnd.adobe.photoshop" />
+              <div class="hint">文字必须是可编辑的文字图层；栅格化文字无法还原。图片图层目前作为封面/预览。</div>
+            </div>
+            <button class="primary" id="parsePsd" type="button">解析 PSD</button>
+          </div>
+
+          <div id="figmaPanel" hidden>
+            <div class="field">
+              <label for="figmaUrl">Figma 文件/画板链接</label>
+              <input id="figmaUrl" type="url" placeholder="https://www.figma.com/design/xxxx/..." />
+            </div>
+            <div class="field">
+              <label for="figmaToken">Figma 只读 Token</label>
+              <input id="figmaToken" type="password" autocomplete="off" placeholder="figd_..." />
+              <div class="hint">只在本次请求里发送到本机解析接口，不写进仓库或浏览器存储。</div>
+            </div>
+            <div class="actions">
+              <button class="ghost" id="loadFigmaFrames" type="button">读取画板</button>
+            </div>
+            <div class="field" id="frameField" hidden>
+              <label for="figmaFrame">选择画板</label>
+              <select id="figmaFrame"></select>
+            </div>
+            <div class="actions">
+              <button class="primary" id="parseFigma" type="button" disabled>解析所选画板</button>
+            </div>
+          </div>
+
+          <div class="footer-note">
+            <p>PSD/Figma 解析会优先找字号最大的文字作为标题，再按页面位置组织段落与小标题。</p>
+            <p>保存后会写入 <code>src/content/notes/&lt;slug&gt;/index.md</code>，状态为草稿。</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>02 / 草稿预览与编辑</h2>
+          <div id="empty" class="empty">先在左侧选择 PSD 或 Figma 画板，结果会出现在这里。</div>
+
+          <div id="result" hidden>
+            <div id="warnings" class="warnings" hidden></div>
+            <div id="preview" class="preview" hidden><img id="previewImage" alt="设计稿预览" /></div>
+            <p id="meta" class="meta"></p>
+
+            <div class="row">
+              <div class="field">
+                <label for="noteTitle">标题</label>
+                <input id="noteTitle" type="text" />
+              </div>
+              <div class="field">
+                <label for="noteSlug">URL 标识</label>
+                <input id="noteSlug" type="text" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="noteDate">日期</label>
+                <input id="noteDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="noteTags">标签（逗号分隔）</label>
+                <input id="noteTags" type="text" placeholder="工作流, 设计" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="noteExcerpt">摘要</label>
+              <textarea id="noteExcerpt"></textarea>
+            </div>
+            <div class="field">
+              <label for="noteBody">正文 Markdown（可继续编辑）</label>
+              <textarea id="noteBody" class="body"></textarea>
+            </div>
+
+            <div class="actions">
+              <button class="primary" id="saveNote" type="button">保存为 Notes 草稿</button>
+              <span id="saveStatus" class="status" role="status"></span>
+            </div>
+            <div id="saved" class="saved" hidden></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const state = { note: null, parsed: false, busy: false };
+      let healthOk = false;
+
+      function setStatus(text, type = '') {
+        const el = $('saveStatus');
+        el.textContent = text;
+        el.className = `status ${type ? `is-${type}` : ''}`;
+      }
+
+      function setBusy(value) {
+        state.busy = value;
+        for (const id of ['parsePsd', 'loadFigmaFrames', 'parseFigma', 'saveNote']) {
+          const el = $(id);
+          if (!el) continue;
+          if (id === 'parseFigma') {
+            el.disabled = value || !$('figmaFrame').options.length;
+          } else {
+            el.disabled = value;
+          }
+        }
+      }
+
+      async function readJson(response) {
+        const text = await response.text();
+        let data;
+        try { data = JSON.parse(text); } catch { throw new Error(text.slice(0, 180) || `HTTP ${response.status}`); }
+        if (!response.ok || data.ok === false) throw new Error(data.error || `HTTP ${response.status}`);
+        return data;
+      }
+
+      function showResult(note) {
+        state.note = note;
+        state.parsed = true;
+        $('empty').hidden = true;
+        $('result').hidden = false;
+        $('saved').hidden = true;
+        $('saveStatus').textContent = '';
+
+        const warnings = $('warnings');
+        warnings.replaceChildren();
+        if (note.warnings?.length) {
+          warnings.hidden = false;
+          for (const text of note.warnings) {
+            const p = document.createElement('p');
+            p.textContent = text;
+            warnings.append(p);
+          }
+        } else {
+          warnings.hidden = true;
+        }
+
+        const cover = note.cover;
+        if (cover?.data) {
+          $('preview').hidden = false;
+          $('previewImage').src = `data:${cover.mime || 'image/jpeg'};base64,${cover.data}`;
+        } else {
+          $('preview').hidden = true;
+          $('previewImage').removeAttribute('src');
+        }
+
+        const source = note.source || {};
+        const bits = [source.type?.toUpperCase() || 'DESIGN'];
+        if (source.textLayerCount != null) bits.push(`${source.textLayerCount} 个文字图层`);
+        if (source.imageCount != null) bits.push(`${source.imageCount} 张图片`);
+        if (source.filename) bits.push(source.filename);
+        if (source.frameName) bits.push(source.frameName);
+        $('meta').textContent = bits.join(' / ');
+
+        $('noteTitle').value = note.title || '';
+        $('noteSlug').value = note.slug || '';
+        $('noteDate').value = note.date || '';
+        $('noteTags').value = (note.tags || []).join(', ');
+        $('noteExcerpt').value = note.excerpt || '';
+        $('noteBody').value = note.body || '';
+      }
+
+      function currentNote() {
+        const note = state.note;
+        if (!note) throw new Error('还没有解析设计稿。');
+        return {
+          ...note,
+          slug: $('noteSlug').value.trim(),
+          title: $('noteTitle').value.trim(),
+          date: $('noteDate').value,
+          tags: $('noteTags').value.split(',').map((item) => item.trim()).filter(Boolean),
+          excerpt: $('noteExcerpt').value.trim(),
+          body: $('noteBody').value,
+        };
+      }
+
+      async function postJson(url, body) {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        return readJson(response);
+      }
+
+      async function parsePsd() {
+        const file = $('psdFile').files[0];
+        if (!file) throw new Error('先选择一个 PSD 文件。');
+        setBusy(true);
+        setStatus('读取 PSD 中…');
+        try {
+          const response = await fetch(`/api/design-import/psd?filename=${encodeURIComponent(file.name)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/octet-stream' },
+            body: await file.arrayBuffer(),
+          });
+          const data = await readJson(response);
+          showResult(data.note);
+          setStatus('解析完成，可以先改字段再保存。', 'ok');
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function loadFrames() {
+        setBusy(true);
+        try {
+          const data = await postJson('/api/design-import/figma/frames', {
+            url: $('figmaUrl').value.trim(),
+            token: $('figmaToken').value.trim(),
+          });
+          const select = $('figmaFrame');
+          select.replaceChildren();
+          for (const frame of data.frames || []) {
+            const option = document.createElement('option');
+            option.value = frame.id;
+            option.textContent = `${frame.name} · ${Math.round(frame.width)}×${Math.round(frame.height)}`;
+            if (frame.selected) option.selected = true;
+            select.append(option);
+          }
+          $('frameField').hidden = !(data.frames || []).length;
+          $('parseFigma').disabled = !(data.frames || []).length;
+          setStatus(data.frames?.length ? `找到 ${data.frames.length} 个画板。` : '这个文件里没有可用画板。', data.frames?.length ? 'ok' : 'error');
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function parseFigma() {
+        const frameId = $('figmaFrame').value;
+        if (!frameId) throw new Error('先读取并选择画板。');
+        setBusy(true);
+        setStatus('读取 Figma 画板与图片中…');
+        try {
+          const data = await postJson('/api/design-import/figma/parse', {
+            url: $('figmaUrl').value.trim(),
+            token: $('figmaToken').value.trim(),
+            frameId,
+          });
+          showResult(data.note);
+          setStatus('解析完成，可以先改字段再保存。', 'ok');
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function saveNote() {
+        const note = currentNote();
+        if (!note.title) throw new Error('标题不能为空。');
+        if (!note.slug) throw new Error('URL 标识不能为空。');
+        setBusy(true);
+        setStatus('保存草稿中…');
+        try {
+          const data = await postJson('/api/design-import/save', note);
+          $('noteSlug').value = data.slug;
+          $('saved').hidden = false;
+          $('saved').innerHTML = `已保存：<code>${data.notePath}</code>` + '<br />在后台的 Notes 里继续编辑；发布前把状态改为 Published。';
+          setStatus('草稿已写入本地仓库。', 'ok');
+        } catch (error) {
+          setStatus(error.message, 'error');
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function checkServer() {
+        try {
+          const response = await fetch('/api/design-import/health');
+          healthOk = response.ok && (await response.json()).ok === true;
+        } catch {
+          healthOk = false;
+        }
+        $('serverNotice').hidden = healthOk;
+        if (!healthOk) {
+          $('parsePsd').disabled = true;
+          $('loadFigmaFrames').disabled = true;
+          $('parseFigma').disabled = true;
+        }
+      }
+
+      $('tabPsd').addEventListener('click', () => {
+        $('tabPsd').classList.add('is-active');
+        $('tabFigma').classList.remove('is-active');
+        $('psdPanel').hidden = false;
+        $('figmaPanel').hidden = true;
+      });
+      $('tabFigma').addEventListener('click', () => {
+        $('tabFigma').classList.add('is-active');
+        $('tabPsd').classList.remove('is-active');
+        $('figmaPanel').hidden = false;
+        $('psdPanel').hidden = true;
+      });
+      $('parsePsd').addEventListener('click', () => parsePsd().catch((error) => setStatus(error.message, 'error')));
+      $('loadFigmaFrames').addEventListener('click', () => loadFrames().catch((error) => setStatus(error.message, 'error')));
+      $('parseFigma').addEventListener('click', () => parseFigma().catch((error) => setStatus(error.message, 'error')));
+      $('saveNote').addEventListener('click', () => saveNote().catch((error) => setStatus(error.message, 'error')));
+
+      checkServer();
+    </script>
+  </body>
+</html>

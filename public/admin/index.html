@@ -7,6 +7,22 @@
     <title>DesYJ Studio</title>
   </head>
   <body>
+    <script>
+      // Register the local design importer before Sveltia boots.
+      window.CMS_MANUAL_INIT = true;
+    </script>
     <script src="./vendor/sveltia-cms.js"></script>
+    <script>
+      if (window.CMS?.registerCustomPage) {
+        window.CMS.registerCustomPage({
+          id: 'design-import',
+          label: '导入 PSD / Figma',
+          icon: 'upload_file',
+          url: '/admin/import/index.html',
+          newTab: true,
+        });
+      }
+      window.CMS?.init();
+    </script>
   </body>
 </html>

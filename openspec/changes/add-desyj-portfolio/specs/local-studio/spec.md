@@ -60,6 +60,25 @@
 - **WHEN** 用户在正文中插入一张图片并填写 alt 文本
 - **THEN** 保存后的内容保留图片路径和 alt 文本，公开页输出对应的 `img` 元素
 
+### Requirement: PSD / Figma 设计稿导入 Notes
+
+本地后台 SHALL 提供设计稿导入入口，把 PSD 或 Figma 画板中的文字与图片提取为 Notes 草稿。导入 SHALL 只生成本地草稿，不自动发布，也不还原整页布局；线上静态后台没有解析接口时 SHALL 提示需要本地 `pnpm dev`。
+
+#### Scenario: 导入 PSD 文字
+
+- **WHEN** 用户在本地导入一个包含可编辑文字图层的 PSD
+- **THEN** 系统读取文字、按字号选标题，并把结果写入 `src/content/notes/<slug>/index.md`，状态为 draft
+
+#### Scenario: PSD 文字已栅格化
+
+- **WHEN** PSD 没有可编辑文字图层
+- **THEN** 系统生成带警告的草稿，不声称已经还原文字
+
+#### Scenario: 导入 Figma 画板
+
+- **WHEN** 用户提供 Figma 文件链接、只读 token 并选择画板
+- **THEN** 系统提取文字与图片填充，保存为 Notes 草稿，token 不进入仓库或浏览器存储
+
 ### Requirement: 保存前校验
 
 后台 SHALL 在保存前校验必填字段、slug 唯一性、有效职业引用和日期格式；校验失败时 SHALL 阻止保存并指出出错字段。
