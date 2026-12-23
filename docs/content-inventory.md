@@ -28,7 +28,7 @@
 - Bilibili：<https://space.bilibili.com/293733613>
 - 可接状态：已填写
 - CV 文件：已找到旧简历，但包含隐私字段，**未发布**；当前不显示下载入口
-- 默认 OG 图：`public/media/site/og.jpg`（由项目封面合成）
+- 默认 OG 图：**已停用**。About 页的 OG 画框与 `site.ogImage` 均已移除；`public/media/site/og.jpg` 仅备份在本地 `docs/qa/og-disabled-2026-12-23.jpg`，公开站不再使用。项目页仍使用各自封面的分享图。
 - Logo：当前用文字标识，不单独放图片
 
 ## 授权与署名

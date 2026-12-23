@@ -62,7 +62,7 @@
 
 - 作品封面、画廊：随作品目录保存。
 - Note 正文图片：`public/media/notes/`，插入后得到 `/media/notes/...`。
-- 站点级图片、OG 图、CV：`public/media/site/`。
+- 站点级图片、CV：`public/media/site/`；默认 OG 图已停用，项目页仍使用各自封面。
 - 长视频不要上传仓库，填 B站 / YouTube / 外部链接；3D 填 Sketchfab 或外部 URL。
 - 单张图片建议小于 5 MB；当前校验脚本会在单文件超过 10 MB 时给出警告，超过 100 MB 时阻止。
 

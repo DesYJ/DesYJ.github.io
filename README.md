@@ -64,6 +64,7 @@ gh auth refresh -h github.com -s workflow
 - 长视频使用 B站 / YouTube 外链，3D 使用外部平台嵌入；仓库只放优化后的图片和短素材。
 - GitHub Pages 在国内访问可能不稳定；后续可加自定义域名和 CDN。
 - CV 文件目前未发布：已找到旧简历，但包含电话、住址、出生年月等隐私字段，需要先脱敏再接入；页面仍自动隐藏 CV 下载入口。
+- 首页/About 的默认分享图和 OG 画框已停用；等你确定新的分享图后再填 `site.ogImage`。项目页仍使用各自封面。
 - 真实项目首版来自本地已有工程（详见 [docs/content-inventory.md](docs/content-inventory.md)），上线前建议本人复核措辞和授权。
 
 ## 素材与署名
