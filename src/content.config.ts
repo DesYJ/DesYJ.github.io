@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const statusSchema = z.enum(['draft', 'published']).default('published');
-const accentSchema = z.enum(['cyan', 'coral', 'amber', 'yellow', 'lime', 'violet']);
+const accentSchema = z.enum(['cyan', 'coral', 'amber', 'yellow', 'lime', 'violet', 'mint']);
 const ctaSchema = z.object({
   label: z.string(),
   url: z.string(),

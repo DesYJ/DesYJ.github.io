@@ -1,18 +1,19 @@
 {
     "title":  "Home",
-    "description":  "DesYJ 的作品集：技术美术、UI、动画、建模、绘画、代码与平面排版。",
+    "description":  "DesYJ 的作品集：技术美术、UI、动画、建模、绘画、代码、AI 调优与平面排版。",
     "sections":  [
                      {
                          "type":  "hero",
                          "eyebrow":  "TECH ARTIST / MULTIDISCIPLINARY MAKER",
                          "title":  "I make worlds\nyou can click.",
-                         "subtitle":  "技术美术 / 多栖美术。把界面、动作、模型、绘画和代码放在同一条工作流里。",
+                         "subtitle":  "技术美术 / 多栖美术。把界面、动作、模型、绘画、代码和 AI 调优放在同一条工作流里。",
                          "tags":  [
                                       "UI",
                                       "MOTION",
                                       "3D",
                                       "PAINTING",
-                                      "CODE"
+                                      "CODE",
+                                      "AI"
                                   ],
                          "featuredProject":  "mocap-action-demo",
                          "primaryCta":  {
@@ -26,7 +27,7 @@
                      },
                      {
                          "type":  "roleIndex",
-                         "title":  "Six ways of looking at the same practice.",
+                         "title":  "Seven ways of looking at the same practice.",
                          "intro":  "同一个项目，可以从不同职业视角进入。选择你正在找的角色。"
                      },
                      {

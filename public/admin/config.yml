@@ -193,6 +193,7 @@ collections:
           - { label: 黄色 / yellow, value: yellow }
           - { label: 青柠 / lime, value: lime }
           - { label: 紫色 / violet, value: violet }
+          - { label: 薄荷 / mint, value: mint }
       - { name: tools, label: 工具, widget: list, required: false, default: [] }
       - { name: capabilities, label: 能力, widget: list, required: false, default: [] }
       - name: projectOrder

@@ -24,7 +24,7 @@
 5. 如果 Pages 仍是旧发布方式，在仓库 **Settings → Pages → Build and deployment** 把 Source 改为 **GitHub Actions**，然后重跑 `Deploy to GitHub Pages`。
 6. 查看 Actions：`pnpm verify`、上传、部署、烟测都应通过。
 
-`Deploy to GitHub Pages` 会在部署后自动检查首页、六个角色页、项目页、六篇旧文章、Notes、About、RSS、sitemap、后台入口和 404。
+`Deploy to GitHub Pages` 会在部署后自动检查首页、七个角色页、项目页、六篇旧文章、Notes、About、RSS、sitemap、后台入口和 404。
 
 ## 首次切 Pages
 
@@ -88,11 +88,11 @@ gh api -X PUT repos/DesYJ/DesYJ.github.io/pages \
 
 ## 发布后检查
 
-- 首页、六个角色页、一个项目页、Notes、旧文章、About、Contact 返回 200
+- 首页、七个角色页、一个项目页、Notes、旧文章、About、Contact 返回 200
 - `/rss.xml`、`/sitemap-index.xml` 返回 200
 - `/admin/index.html` 返回 200，后台登录界面可见
 - 不存在的路径返回 404
 - 旧文章图片和控制台无 404
 - 页面在 360px 宽度没有横向滚动
 
-本地 QA 截图在 `docs/qa/`（不提交）。截图覆盖 1440 / 768 / 360 宽度、六个角色页、项目页、Notes、旧文章、About 和后台。
+本地 QA 截图在 `docs/qa/`（不提交）。截图覆盖 1440 / 768 / 360 宽度、七个角色页、项目页、Notes、旧文章、About 和后台。

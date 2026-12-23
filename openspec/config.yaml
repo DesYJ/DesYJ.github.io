@@ -4,7 +4,7 @@ context: |
   项目：DesYJ 个人作品集与博客，部署到 GitHub Pages 用户站 https://desyj.github.io/，
   发布仓库为 DesYJ/DesYJ.github.io。
   目标：求职导向。先以“技术美术（TA）/多栖美术”为主线，再按 UI、动画、建模、绘画、代码、
-  平面/PS 排版六个职业视角展示作品；一份项目数据库可被多个职业复用。
+  AI 调优、平面/PS 排版七个职业视角展示作品；一份项目数据库可被多个职业复用。
   市场：国内求职优先，中文内容先行；架构为后续英文版本预留 i18n，不在第一版维护完整双语正文。
   技术栈：Astro 7 + Sveltia CMS。公开站是纯静态站点，由 GitHub Actions 构建并发布到 GitHub Pages；
   本地后台 /admin 基于 Sveltia，内容以仓库文件为唯一事实源，支持本地文件模式和 GitHub 后端提交。

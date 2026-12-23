@@ -9,6 +9,7 @@ order: 5
 roles:
   - code
   - ui
+  - ai
 cover: ./cover.png
 coverAlt: 车辆检测与计数系统桌面窗口
 summary: 用 YOLO26 与多目标跟踪，把道路视频里的车辆检测、分类和越线计数集中到一个桌面界面。
@@ -17,6 +18,8 @@ roleOverrides:
     summary: 从数据、训练、ONNX 到 WPF 界面的课程项目，覆盖检测、跟踪与越线计数链路。
   - role: ui
     summary: 检测结果、计数、参数与状态集中在同一个可操作窗口。
+  - role: ai
+    summary: YOLO26 微调、置信度/NMS/输入尺寸对比与训练评测；mAP50 0.7228，mAP50-95 0.5649。
 gallery: []
 tools:
   - Python

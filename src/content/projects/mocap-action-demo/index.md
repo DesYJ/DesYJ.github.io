@@ -10,6 +10,7 @@ roles:
   - motion
   - modeling
   - code
+  - ai
 cover: ./cover.png
 coverAlt: Unity 场景中由实时骨架驱动的 VRM 角色
 summary: 把摄像头或视频里的骨架动作，实时映射到 Unity 里的 VRM 角色。
@@ -20,6 +21,8 @@ roleOverrides:
     summary: Unity 6 + UniVRM 的角色表现与灯光调校，让虚拟角色在实时驱动下保持可读。
   - role: code
     summary: Python 识别端、UDP 联动与 Unity 展示端的完整链路。
+  - role: ai
+    summary: 用 MediaPipe 骨架特征做多分类器对比与超参数调整，保留 5 类自采初步模型和测试记录。
 gallery:
   - image: ./unity-keypoints.png
     alt: VRM 角色身上叠加骨架关键点与动作标签
