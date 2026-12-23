@@ -18,9 +18,10 @@ capabilities:
   - 超参数调整
   - ComfyUI 工作流
 projectOrder:
-  - comfyui-workflow
   - mocap-action-demo
   - yolo26-vehicle-detection
   - herb
+  - imma
+  - comfyui-workflow
 status: published
 ---

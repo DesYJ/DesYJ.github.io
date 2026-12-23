@@ -13,7 +13,10 @@
 | 角色练习 / 色彩与造型 | 绘画 | 旧博客图片 `DesYJ/img` | 已填 |
 | 霜叶像素角色动画 | 动画、绘画 | 旧博客图片 `DesYJ/img` | 已填 |
 | Sucklood 独立游戏项目排期 | 平面 / PS 排版 | 旧博客图片 `DesYJ/img` | 已填 |
-| ComfyUI 工作流 / MOSS 多图合成与 Anima 线稿 | AI 调优 | `L:\ComfyUI_MOSS_041\ComfyUI\user\default\workflows` 与 `output` | 已填 |
+| ComfyUI 工作流库 / 两个本地安装 | AI 调优 | `L:\ComfyUI_MOSS_041\...\workflows`（11 个）与 `L:\ComfyUI_windows_portable_nvidia_cu126\...\workflows`（31 个） | 已填 |
+| 桃瑞斯商单 / 商单与角色插画 | 绘画 | `K:\zyj\绘画`（桃瑞斯、太刀使、Фростлиф、霜叶泳装、地雷瑞瑞、tomina、霜叶写歌） | 已填 |
+| 绘画随笔 / 线稿与练习 | 绘画 | `K:\zyj\绘画`、`K:\zyj\练习\ps练习\vow1.png` | 已填 |
+| Imma / AI 辅助像素修复 | 绘画、AI 调优 | `K:\zyj\项目\Imma` | 已填 |
 | ffFox / 像素策略游戏 | UI、动画、绘画 | `K:\desktop\fffox` 与 Gcores 公开页 | 已填 |
 | 口口口 / 2D 平台解谜 | UI、动画、绘画 | `K:\zyj\项目\向量的名字\口口口`、`K:\desktop\moni` | 已填 |
 | 建筑自证记 / Building Speak | UI、动画、绘画 | `K:\zyj\项目\计算机设计\build-speak`、`BSUI` 与演示 PPT | 已填 |
@@ -21,7 +24,7 @@
 | 本草药鉴 / 中草药图像识别与使用指南 | AI 调优 | `K:\zyj\项目\AI小垃圾比赛\本草药鉴` 的报告与 PPT | 已填 |
 | Moni / 独立 2D 平台跳跃练习 | 代码、绘画、动画 | `K:\desktop\moni` | 已填 |
 
-每个已发布职业至少有一个项目。七个职业顺序：UI → 动画 → 建模 → 绘画 → 代码 → AI 调优 → 平面/PS 排版。AI 调优由 ComfyUI、Mocap、YOLO26 和本草药鉴四个项目组成。
+每个已发布职业至少有一个项目。七个职业顺序：UI → 动画 → 建模 → 绘画 → 代码 → AI 调优 → 平面/PS 排版。AI 调优由 Mocap、YOLO26、本草药鉴、Imma 和 ComfyUI 五个项目组成；绘画首页优先展示桃瑞斯商单和真实插画选辑。
 
 ## 旧文章
 
@@ -43,6 +46,7 @@
 - 霜叶像素动画是《明日方舟》同人练习，角色原型归原作品所有。
 - 其他项目截图来自用户本地工程；ComfyUI 项目画廊为本地工作流生成的 AI 图像，不是手绘作品。
 - 没有把 Shutterstock 水印图片、第三方参考素材或别人的实验报告放入公开站。
+- AE 项目 `K:\zyj\ae\霜叶padro_AME\5渲染.mp4`（34 秒、1280×720）已找到；因用户指出存在图像变形 bug，本轮没有放成片，只保留本地静帧。
 - Sveltia CMS 为 MIT，许可证随 `public/admin/vendor/` 保存。
 
 ## 还没补齐

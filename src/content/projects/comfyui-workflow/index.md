@@ -1,6 +1,6 @@
 ---
 slug: "comfyui-workflow"
-title: ComfyUI 工作流 / MOSS 多图合成与 Anima 线稿
+title: ComfyUI 工作流库 / 两个本地安装
 year: 2026
 type: 个人实验 / 工作流搭建
 status: published
@@ -9,11 +9,11 @@ order: 8
 roles:
   - ai
 cover: ./cover.png
-coverAlt: 本地 ComfyUI 工作流生成的蓝发黄眼动漫角色插画
-summary: 把线稿、多图参考、角色起稿和精修拆成可复用的 ComfyUI 工作流。
+coverAlt: ComfyUI 工作流库封面，标注 31 个便携版工作流、11 个 MOSS 工作流和 10 个分类
+summary: 两个本地 ComfyUI 安装共 42 个工作流 JSON，按线稿、上色、打光、三视图、3D、局部修复和插画分类。
 roleOverrides:
   - role: ai
-    summary: 自建/整理 11 个 ComfyUI 工作流：Anima 线稿优化、MOSS 插画、多图换装与风格/动作参考、Qwen 起稿 + MOSS 精修、RealVisXL 产品图。
+    summary: 整理 31 个便携版 + 11 个 MOSS 版 workflow JSON；覆盖线稿、上色、打光、三视图、3D、局部修复、参考图控制和插画。
 gallery:
   - image: ./qwen-draft.png
     alt: Qwen 起稿阶段的蓝发黄眼角色全身立绘
@@ -33,25 +33,32 @@ tools:
   - Anima
   - RealVisXL
   - Qwen
+  - NoobAI
+  - ControlNet
+  - IPAdapter
+  - Pixal3D
+  - Hunyuan3D
 credits:
   - name: ComfyUI / MOSS-Image / Anima / RealVisXL / Qwen
     role: 工具与模型
   - name: 本机 ComfyUI 工作流输出
     role: 画廊图像
 links: []
-outcome: 已保存 11 个工作流 JSON，覆盖线稿、多图换装、风格/动作参考、Qwen 起稿 + MOSS 精修和 RealVisXL 产品图。
+outcome: 两个安装共 42 个 workflow JSON：31 个在便携版、11 个在 MOSS 版；含重复，但覆盖线稿到 3D 的完整流程。
 ---
 
 ## 项目
 
-这不是单张图的生成记录，而是一组可以在本机重复使用的 ComfyUI 工作流。我把参考图、起稿、精修和风格/动作条件拆成不同节点链，再用工作流名标明用途和版本。
+这不是单张图的生成记录，而是两个本地 ComfyUI 安装里整理出来的工作流库：一个便携版有 31 个 JSON，MOSS 版有 11 个，合计 42 个；其中有重复，但覆盖了从线稿到 3D 的完整链路。
 
 ## 工作流范围
 
-- **线稿与插画**：`21_线稿优化_Anima_修好版`、`30_MOSS插画_MOSS-Image_Base`、`31_Anima文生图_正确接法`。
-- **多图参考**：`32a_多图_换装`、`32b_多图_风格参考`、`32c_多图_动作参考`。
-- **起稿与精修**：`32_MOSS多图合成_Qwen起稿_MOSS精修`，把 Qwen 起稿和 MOSS 精修接成两段。
-- **通用与产品**：`33_通用_自由提示词_参考图或文生图`、`34_产品图_RealVisXL写实`、`40_复刻_OneObsession_Anima` 两个版本。
+- **精致插画**：Anima 文生图、NoobAI 精修与 2 倍放大。
+- **线稿与上色**：线稿提取/优化、平涂、颜色通道合成、弱线稿修复。
+- **打光与灰稿**：法线重打光、灰稿可控叠加。
+- **三视图与 3D**：三视图结构控制、Pose Studio、参考图转三视图、Pixal3D、Hunyuan3D。
+- **局部修复与参考图**：手部局部修复、Qwen 多图参考、ControlNet、IPAdapter。
+- **插画与产品**：MOSS 插画、Anima 复刻、RealVisXL 产品图。
 
 ## 我关注的部分
 
@@ -61,4 +68,4 @@ outcome: 已保存 11 个工作流 JSON，覆盖线稿、多图换装、风格/�
 
 ## 结果
 
-本地保存了 11 个工作流 JSON，输出目录按 `MOSS`、`Anima`、`multi`、`product` 等用途分类。画廊里的图像都来自这些工作流；它们是 AI 生成图，不是手绘作品。
+便携版按 `00_精致插画`、`01_线稿与上色`、`02_打光与灰稿`、`03_三视图生成`、`04_三视图转3D`、`05_局部修复`、`06_参考图与控制`、`07_MOSS插画`、`99_杂项与备份` 分类；MOSS 版保留多图合成和 Qwen 起稿 + MOSS 精修等 11 个流程。画廊里的图像都来自这些工作流；它们是 AI 生成图，不是手绘作品。

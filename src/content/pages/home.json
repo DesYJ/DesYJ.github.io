@@ -1,12 +1,12 @@
 {
     "title":  "Home",
-    "description":  "DesYJ 的作品集：技术美术、UI、动画、建模、绘画、代码、AI 调优与平面排版。",
+    "description":  "DesYJ 的作品集：游戏美术、技术美术、插画、UI、动画、建模、代码、AI 调优与平面排版。",
     "sections":  [
                      {
                          "type":  "hero",
-                         "eyebrow":  "TECH ARTIST / MULTIDISCIPLINARY MAKER",
+                         "eyebrow":  "GAME ARTIST / TECHNICAL ARTIST / AI WORKFLOW",
                          "title":  "I make worlds\nyou can click.",
-                         "subtitle":  "技术美术 / 多栖美术。把界面、动作、模型、绘画、代码和 AI 调优放在同一条工作流里。",
+                         "subtitle":  "游戏美术 / 技术美术。把角色、界面、动画、模型、代码和 AI 工作流放在同一条创作链里。",
                          "tags":  [
                                       "UI",
                                       "MOTION",
@@ -15,7 +15,7 @@
                                       "CODE",
                                       "AI"
                                   ],
-                         "featuredProject":  "projectforge",
+                         "featuredProject":  "illustrations",
                          "primaryCta":  {
                                             "label":  "View work",
                                             "url":  "/work/"
@@ -36,6 +36,9 @@
                          "intro":  "近期的项目、技术美术实验与角色练习。",
                          "variant":  "mosaic",
                          "projects":  [
+                                          "illustrations",
+                                          "sketchbook",
+                                          "imma",
                                           "fffox",
                                           "projectforge",
                                           "building-speak",
@@ -44,8 +47,7 @@
                                           "attention-tray-ui",
                                           "yolo26-vehicle-detection",
                                           "vroid-knight",
-                                          "character-studies",
-                                          "snow-leaf-animation"
+                                          "moni"
                                       ]
                      },
                      {

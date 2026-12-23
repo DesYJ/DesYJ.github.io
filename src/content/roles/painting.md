@@ -16,6 +16,9 @@ capabilities:
   - 线稿与完成度
   - 情绪表达
 projectOrder:
+  - illustrations
+  - sketchbook
+  - imma
   - character-studies
   - vroid-knight
   - snow-leaf-animation

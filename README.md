@@ -66,6 +66,8 @@ gh auth refresh -h github.com -s workflow
 - CV 已发布：`public/media/site/cv.pdf`，由 `scripts/cv/resume.html` 生成，运行 `pnpm make:cv` 更新。PDF 包含电话、邮箱和作品集链接，不包含家庭住址、出生年月和学号。
 - 首页/About 的默认分享图和 OG 画框已停用；等你确定新的分享图后再填 `site.ogImage`。项目页仍使用各自封面。
 - 真实项目首版来自本地已有工程（详见 [docs/content-inventory.md](docs/content-inventory.md)），上线前建议本人复核措辞和授权。
+- 当前作品重心是真实插画（桃瑞斯商单、太刀使商单、Фростлиф 等）和角色/游戏项目；ComfyUI 项目封面已改为工作流库信息图，AI 输出图在项目页标注为 AI 生成。
+- `K:\zyj\ae\霜叶padro_AME\5渲染.mp4` 有用户指出的图像变形问题，暂未公开；本地保留 AE 工程和静帧，等修好后或确认可标注展示时再加。
 
 ## 素材与署名
 
