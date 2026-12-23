@@ -1,0 +1,162 @@
+---
+import { ui } from '../i18n/zh-CN';
+import type { SiteSettings } from '../lib/content';
+
+interface Props {
+  site: SiteSettings;
+}
+
+const { site } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <div class="site-footer__brand">
+      <p class="site-footer__name">{site.siteName} / {site.ownerName}</p>
+      <p class="site-footer__tagline">{site.tagline}</p>
+      <p class="site-footer__note">{site.footerNote ?? ui.footer.builtWith}</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="页脚导航">
+      <a href="/work/">{ui.nav.work}</a>
+      <a href="/#roles">{ui.nav.roles}</a>
+      <a href="/notes/">{ui.nav.notes}</a>
+      <a href="/about/">{ui.nav.about}</a>
+      <a href="/contact/">{ui.nav.contact}</a>
+    </nav>
+
+    <div class="site-footer__contact">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <div class="site-footer__socials">
+        {site.socials.map((social) => (
+          <a href={social.url} target="_blank" rel="noreferrer">{social.label}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom container">
+    <span class="mono">© {year} {site.ownerName} / {site.siteName}</span>
+    <a class="mono" href="#top">{ui.footer.backToTop} ↑</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.012);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(150px, 0.55fr) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .site-footer__name {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.6vw, 4.7rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.95;
+  }
+
+  .site-footer__tagline {
+    margin-top: 0.85rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .site-footer__note {
+    max-width: 42ch;
+    margin-top: 1.5rem;
+    color: var(--dim);
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+
+  .site-footer__nav {
+    display: grid;
+    align-content: start;
+    gap: 0.55rem;
+  }
+
+  .site-footer__nav a,
+  .site-footer__contact > a,
+  .site-footer__socials a {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .site-footer__nav a:hover,
+  .site-footer__contact > a:hover,
+  .site-footer__socials a:hover {
+    color: var(--paper);
+  }
+
+  .site-footer__contact {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+  }
+
+  .site-footer__contact > a {
+    color: var(--paper);
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+
+  .site-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.2rem 1.4rem;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+  }
+
+  .site-footer__bottom a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  @media (max-width: 860px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+    }
+
+    .site-footer__nav {
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 1.2rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .site-footer__bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

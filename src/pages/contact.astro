@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionRenderer from '../components/SectionRenderer.astro';
+import { getPage, getSiteSettings } from '../lib/content';
+
+const site = await getSiteSettings();
+const page = await getPage('contact');
+---
+
+<BaseLayout title={page.data.title} description={page.data.description} accent="coral">
+  <SectionRenderer sections={page.data.sections} site={site} />
+</BaseLayout>

@@ -1,0 +1,112 @@
+{
+    "title":  "About",
+    "description":  "关于喻绝（DesYJ）：技术美术、多栖创作者，以及这些项目背后的工作方式。",
+    "sections":  [
+                     {
+                         "type":  "hero",
+                         "eyebrow":  "ABOUT / 喻绝",
+                         "title":  "DesYJ\n喻绝",
+                         "subtitle":  "技术美术 / 多栖美术。把视觉、动作、模型和代码放在同一条工作流里，尽量让每个项目都走到“能运行、能观看、能复盘”的位置。",
+                         "tags":  [
+                                      "TA",
+                                      "UI",
+                                      "MOTION",
+                                      "3D",
+                                      "PAINTING",
+                                      "CODE"
+                                  ],
+                         "primaryCta":  {
+                                            "label":  "View work",
+                                            "url":  "/work/"
+                                        },
+                         "secondaryCta":  {
+                                              "label":  "Email me",
+                                              "url":  "mailto:1060102289@qq.com"
+                                          }
+                     },
+                     {
+                         "type":  "statement",
+                         "title":  "我如何工作",
+                         "body":  "我不是只交一张图或一段代码的人。做项目时，我会先确认最终要被谁看到、在什么场景里使用，再判断该用界面、模型、动画还是代码去解决。跨领域不是标签，而是为了让一个想法少掉几次交接损耗。",
+                         "highlight":  "先把东西做出来，再让它准确，最后让它好看。"
+                     },
+                     {
+                         "type":  "timeline",
+                         "title":  "轨迹",
+                         "intro":  "下面的时间线只记录能和项目对应的节点，不写成一份漂亮的履历。",
+                         "items":  [
+                                       {
+                                           "year":  "2026",
+                                           "title":  "动作识别与 VRM 实时驱动",
+                                           "description":  "把 MediaPipe 骨架、Python 识别端和 Unity VRM 展示端串成一条链路。"
+                                       },
+                                       {
+                                           "year":  "2026",
+                                           "title":  "FlowHMR Bridge",
+                                           "description":  "把离线视频动捕接进 Unity，导出 VRMA 并驱动 VRM 1.0 角色。"
+                                       },
+                                       {
+                                           "year":  "2026",
+                                           "title":  "注意力账本",
+                                           "description":  "用 C# / WPF 做常驻托盘的注意力记录工具，并设计深色界面与主题包。"
+                                       },
+                                       {
+                                           "year":  "2025",
+                                           "title":  "Sucklood 项目练习",
+                                           "description":  "一张排期表、几个像素动作，以及第一次认真面对独立游戏团队协作。"
+                                       },
+                                       {
+                                           "year":  "2025",
+                                           "title":  "Hexo 个人博客",
+                                           "description":  "把游戏开发、绘画练习和阶段性的想法写下来。"
+                                       }
+                                   ]
+                     },
+                     {
+                         "type":  "toolkit",
+                         "title":  "工具与能力",
+                         "intro":  "按我实际用过的工具分组；没验证过的工具不写进来。",
+                         "groups":  [
+                                        {
+                                            "label":  "3D / 动效",
+                                            "items":  [
+                                                          "Unity",
+                                                          "VRM / VRoid",
+                                                          "逐帧动画",
+                                                          "MediaPipe"
+                                                      ]
+                                        },
+                                        {
+                                            "label":  "代码 / 工具",
+                                            "items":  [
+                                                          "Python",
+                                                          "C# / .NET",
+                                                          "WPF",
+                                                          "ONNX Runtime",
+                                                          "OpenCV"
+                                                      ]
+                                        },
+                                        {
+                                            "label":  "视觉 / 设计",
+                                            "items":  [
+                                                          "Photoshop",
+                                                          "UI 设计",
+                                                          "像素绘画",
+                                                          "信息排版"
+                                                      ]
+                                        }
+                                    ]
+                     },
+                     {
+                         "type":  "quote",
+                         "quote":  "让美术的选择在引擎里成立。",
+                         "source":  "工作原则"
+                     },
+                     {
+                         "type":  "contact",
+                         "title":  "联系方式",
+                         "body":  "如果你有项目、实习或合作想聊，直接写信给我。附件可以是项目说明、时间预期和参考图。"
+                     }
+                 ],
+    "slug":  "about"
+}

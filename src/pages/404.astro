@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404" description="这个地址没有内容。" noindex>
+  <section class="not-found">
+    <div class="container">
+      <p class="eyebrow">404 / NOT FOUND</p>
+      <h1 class="display not-found__title">This page<br />isn't here.</h1>
+      <p class="not-found__body">
+        这个地址没有内容，可能已经移动，或者还没有发布。可以从首页或作品列表重新开始。
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--solid" href="/">回到首页</a>
+        <a class="btn" href="/work/">查看作品</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-top: clamp(5rem, 12vw, 11rem);
+    padding-bottom: clamp(5rem, 12vw, 11rem);
+  }
+
+  .not-found__title {
+    max-width: 10ch;
+    margin-top: 1rem;
+    font-size: clamp(3.5rem, 9vw, 9rem);
+  }
+
+  .not-found__body {
+    max-width: 46ch;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .not-found .btn-row {
+    margin-top: 2rem;
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import { getFeaturedNotes, notePath, type NoteEntry, type PageSection } from '../../lib/content';
+import { formatDate } from '../../lib/format';
+
+type NotesStripSection = Extract<PageSection, { type: 'notesStrip' }>;
+
+interface Props {
+  section: NotesStripSection;
+}
+
+const { section } = Astro.props;
+const notes: NoteEntry[] = await getFeaturedNotes(section.count);
+---
+
+{notes.length > 0 && (
+  <section class="section notes-strip">
+    <div class="container">
+      <SectionHeader kicker="NOTES" title={section.title}>
+        <a slot="side" class="notes-strip__all mono" href="/notes/">All notes →</a>
+      </SectionHeader>
+
+      <div class="notes-strip__grid">
+        {notes.map((note, index) => (
+          <article class="note-card reveal" style={`--reveal-delay: ${index * 70}ms`}>
+            <a href={notePath(note)}>
+              <div class="note-card__meta mono">
+                <time datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>
+                <span>Note</span>
+              </div>
+              <h3 class="note-card__title">{note.data.title}</h3>
+              <p class="note-card__excerpt">{note.data.excerpt}</p>
+              <span class="note-card__arrow mono" aria-hidden="true">Read →</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .notes-strip__all {
+    display: inline-block;
+    margin-top: 0.85rem;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .notes-strip__all:hover {
+    color: var(--accent);
+  }
+
+  .notes-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .note-card {
+    border-top: 1px solid var(--line);
+  }
+
+  .note-card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .note-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--dim);
+    font-size: 0.62rem;
+  }
+
+  .note-card__title {
+    margin-top: 1.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .note-card a:hover .note-card__title {
+    color: var(--accent);
+    transform: translateX(0.3rem);
+  }
+
+  .note-card__excerpt {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .note-card__arrow {
+    margin-top: 1.6rem;
+    color: var(--accent);
+    font-size: 0.62rem;
+  }
+
+  @media (max-width: 860px) {
+    .notes-strip__grid {
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+    }
+  }
+</style>

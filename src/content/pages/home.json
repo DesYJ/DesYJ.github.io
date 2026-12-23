@@ -1,0 +1,94 @@
+{
+    "title":  "Home",
+    "description":  "DesYJ 的作品集：技术美术、UI、动画、建模、绘画、代码与平面排版。",
+    "sections":  [
+                     {
+                         "type":  "hero",
+                         "eyebrow":  "TECH ARTIST / MULTIDISCIPLINARY MAKER",
+                         "title":  "I make worlds\nyou can click.",
+                         "subtitle":  "技术美术 / 多栖美术。把界面、动作、模型、绘画和代码放在同一条工作流里。",
+                         "tags":  [
+                                      "UI",
+                                      "MOTION",
+                                      "3D",
+                                      "PAINTING",
+                                      "CODE"
+                                  ],
+                         "featuredProject":  "mocap-action-demo",
+                         "primaryCta":  {
+                                            "label":  "View work",
+                                            "url":  "/work/"
+                                        },
+                         "secondaryCta":  {
+                                              "label":  "About me",
+                                              "url":  "/about/"
+                                          }
+                     },
+                     {
+                         "type":  "roleIndex",
+                         "title":  "Six ways of looking at the same practice.",
+                         "intro":  "同一个项目，可以从不同职业视角进入。选择你正在找的角色。"
+                     },
+                     {
+                         "type":  "featuredWork",
+                         "title":  "Selected work",
+                         "intro":  "近期的项目、技术美术实验与角色练习。",
+                         "variant":  "mosaic",
+                         "projects":  [
+                                          "mocap-action-demo",
+                                          "vroid-knight",
+                                          "character-studies",
+                                          "attention-tray-ui",
+                                          "yolo26-vehicle-detection",
+                                          "snow-leaf-animation"
+                                      ]
+                     },
+                     {
+                         "type":  "statement",
+                         "title":  "From sketch to system.",
+                         "body":  "我习惯把项目拆成视觉、动作、结构与实现四层，再让它们在同一个能运行的作品里会合。做界面时想状态，做模型时想镜头，做代码时想最后的观看方式。",
+                         "highlight":  "TA 不是美术和代码之间的翻译，而是让两边都能落地的连接层。"
+                     },
+                     {
+                         "type":  "process",
+                         "title":  "How I work",
+                         "intro":  "从参考到交付，先把问题看清楚，再决定用什么工具。",
+                         "steps":  [
+                                       {
+                                           "title":  "观察",
+                                           "text":  "先看真实使用场景：谁在看、看什么、下一步要做什么。"
+                                       },
+                                       {
+                                           "title":  "拆解",
+                                           "text":  "把画面、动作、数据和交互拆成可以分别验证的小块。"
+                                       },
+                                       {
+                                           "title":  "实现",
+                                           "text":  "先做能跑的最小闭环，再补视觉和细节。"
+                                       },
+                                       {
+                                           "title":  "校准",
+                                           "text":  "回到截图、指标和真实使用里检查，保留问题而不是藏起来。"
+                                       }
+                                   ]
+                     },
+                     {
+                         "type":  "notesStrip",
+                         "title":  "Notes",
+                         "count":  3
+                     },
+                     {
+                         "type":  "aboutStrip",
+                         "title":  "About",
+                         "body":  "我是喻绝（DesYJ），技术美术 / 多栖创作者。做过动作识别与 VRM 实时驱动、Unity 插件、注意力记录工具和角色练习；也在重新学习怎样把作品讲清楚。",
+                         "ctaLabel":  "More about me",
+                         "ctaUrl":  "/about/"
+                     },
+                     {
+                         "type":  "contact",
+                         "title":  "Let\u0027s build something.",
+                         "body":  "如果你在找技术美术、视觉设计、3D/动画，或需要把想法做成可运行原型，欢迎来信。"
+                     }
+                 ],
+    "slug":  "home"
+}

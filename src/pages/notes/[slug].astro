@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteArticle from '../../components/NoteArticle.astro';
+import { getPublishedNotes, noteSlug, type NoteEntry } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const notes = await getPublishedNotes();
+  return notes.map((note) => ({
+    params: { slug: noteSlug(note) },
+    props: { note },
+  }));
+}
+
+interface Props {
+  note: NoteEntry;
+}
+
+const { note } = Astro.props;
+---
+
+<BaseLayout
+  title={note.data.title}
+  description={note.data.excerpt}
+  type="article"
+  accent="cyan">
+  <NoteArticle note={note} />
+</BaseLayout>

@@ -1,0 +1,134 @@
+---
+import { render } from 'astro:content';
+import Tag from './Tag.astro';
+import { notePath, type NoteEntry } from '../lib/content';
+import { formatDate, readingMinutes } from '../lib/format';
+
+interface Props {
+  note: NoteEntry;
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const minutes = readingMinutes(note.body ?? note.data.excerpt);
+---
+
+<article class="note-article">
+  <header class="note-article__head">
+    <div class="container">
+      <a class="note-article__back mono" href="/notes/">← Notes</a>
+
+      <div class="note-article__meta">
+        <time class="mono" datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>
+        <span class="mono">{minutes} min read</span>
+        {note.data.legacy && <span class="note-article__badge mono">存档</span>}
+      </div>
+
+      <h1 class="display note-article__title">{note.data.title}</h1>
+      <p class="note-article__excerpt">{note.data.excerpt}</p>
+
+      {note.data.tags.length > 0 && (
+        <div class="note-article__tags">
+          {note.data.tags.map((tag) => <Tag label={tag} />)}
+        </div>
+      )}
+    </div>
+  </header>
+
+  <div class="container note-article__body">
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+
+  <footer class="container note-article__footer">
+    <a class="note-article__return mono" href={notePath(note)}>Permalink ↗</a>
+    <a class="note-article__return mono" href="/notes/">全部笔记 →</a>
+  </footer>
+</article>
+
+<style>
+  .note-article__head {
+    padding-top: clamp(2rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .note-article__back {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .note-article__back:hover {
+    color: var(--paper);
+  }
+
+  .note-article__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1.2rem;
+    margin-top: clamp(2rem, 5vw, 4rem);
+    color: var(--dim);
+  }
+
+  .note-article__badge {
+    padding: 0.25rem 0.45rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  .note-article__title {
+    max-width: 22ch;
+    margin-top: 1.2rem;
+    font-size: clamp(2.5rem, 6vw, 6.2rem);
+  }
+
+  .note-article__excerpt {
+    max-width: 62ch;
+    margin-top: 1.3rem;
+    color: var(--muted);
+    font-size: clamp(1.02rem, 1.3vw, 1.2rem);
+    line-height: 1.75;
+  }
+
+  .note-article__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.3rem;
+  }
+
+  .note-article__body {
+    padding-top: clamp(2.2rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .note-article__body .prose {
+    max-width: 72ch;
+    margin-inline: auto;
+  }
+
+  .note-article__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .note-article__return {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .note-article__return:hover {
+    color: var(--paper);
+  }
+
+  @media (max-width: 540px) {
+    .note-article__footer {
+      flex-direction: column;
+    }
+  }
+</style>

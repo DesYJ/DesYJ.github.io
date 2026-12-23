@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { getProjectMap, getPublishedRoles, getRoleMap, projectRoleIds, type ProjectEntry, type RoleEntry } from '../../lib/content';
+
+const [projects, roles, roleMap] = await Promise.all([
+  getProjectMap(),
+  getPublishedRoles(),
+  getRoleMap(),
+]);
+
+const allProjects = Array.from(projects.values());
+const labelsFor = (project: ProjectEntry) =>
+  projectRoleIds(project)
+    .map((slug) => roleMap.get(slug))
+    .filter((role): role is RoleEntry => Boolean(role))
+    .map((role) => ({ name: role.data.name, accent: role.data.accent }));
+---
+
+<BaseLayout title="Work" description="DesYJ 的全部作品：UI、动画、建模、绘画、代码与平面排版。">
+  <section class="section work-page">
+    <div class="container">
+      <h1 class="sr-only">All work</h1>
+      <SectionHeader
+        kicker="WORK INDEX"
+        title="All work."
+        intro="按项目时间与角色整理的完整作品列表。同一个项目可能同时出现在几个职业视角里。"
+      />
+
+      <div class="work-page__roles">
+        {roles.map((role) => (
+          <a class="work-page__role mono" href={`/roles/${role.id}/`} style={`--role-accent: var(--accent-${role.data.accent})`}>
+            {role.data.name}
+          </a>
+        ))}
+      </div>
+
+      <div class="work-page__grid">
+        {allProjects.map((project, index) => (
+          <ProjectCard project={project} labels={labelsFor(project)} index={index} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .work-page__roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .work-page__role {
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    text-decoration: none;
+    transition:
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .work-page__role:hover {
+    border-color: var(--role-accent);
+    color: var(--paper);
+  }
+
+  .work-page__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2.4rem, 4vw, 4.5rem) clamp(1.4rem, 2.4vw, 2.6rem);
+    align-items: start;
+  }
+
+  @media (max-width: 980px) {
+    .work-page__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .work-page__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

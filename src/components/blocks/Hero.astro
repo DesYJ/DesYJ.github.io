@@ -1,0 +1,241 @@
+---
+import Media from '../Media.astro';
+import MediaFrame from '../MediaFrame.astro';
+import Tag from '../Tag.astro';
+import { projectPath, refId, type PageSection, type ProjectEntry } from '../../lib/content';
+
+type HeroSection = Extract<PageSection, { type: 'hero' }>;
+
+interface Props {
+  section: HeroSection;
+  projectMap: Map<string, ProjectEntry>;
+}
+
+const { section, projectMap } = Astro.props;
+const featured = section.featuredProject ? projectMap.get(refId(section.featuredProject)) : undefined;
+const lines = section.title.split('\n');
+const ticker = ['UI DESIGN', 'MOTION', '3D / MODELING', 'PAINTING', 'CODE', 'GRAPHIC / LAYOUT'];
+---
+
+<section class="home-hero">
+  <div class:list={['container home-hero__grid', !featured && 'home-hero__grid--text']}>
+    <div class="home-hero__copy reveal">
+      {section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}
+
+      <h1 class="display home-hero__title">
+        {lines.map((line, index) => (
+          <span class:list={[index === lines.length - 1 && 'is-accent']}>{line}</span>
+        ))}
+      </h1>
+
+      {section.subtitle && <p class="home-hero__subtitle">{section.subtitle}</p>}
+
+      {section.tags.length > 0 && (
+        <div class="home-hero__tags">
+          {section.tags.map((tag) => <Tag label={tag} />)}
+        </div>
+      )}
+
+      <div class="btn-row home-hero__actions">
+        {section.primaryCta && (
+          <a class="btn btn--solid" href={section.primaryCta.url}>{section.primaryCta.label}</a>
+        )}
+        {section.secondaryCta && (
+          <a class="btn" href={section.secondaryCta.url}>{section.secondaryCta.label}</a>
+        )}
+      </div>
+    </div>
+
+    {featured && (
+      <div class="home-hero__visual reveal" style="--reveal-delay: 140ms">
+        <a class="home-hero__project" href={projectPath(featured)} aria-label={`查看项目：${featured.data.title}`}>
+          <MediaFrame ratio="16 / 9">
+            <Media image={featured.data.cover} alt={featured.data.coverAlt} loading="eager" fit="cover" sizes="(max-width: 900px) 100vw, 50vw" />
+          </MediaFrame>
+          <div class="home-hero__visual-meta">
+            <span class="mono">featured / {featured.data.year}</span>
+            <span class="mono">{featured.data.title}</span>
+          </div>
+        </a>
+      </div>
+    )}
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[0, 1].map(() => (
+        <div class="ticker__copy">
+          {ticker.map((item) => (
+            <span class="ticker__item mono">{item}<i></i></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    padding-top: clamp(3.5rem, 8vw, 8rem);
+    padding-bottom: 0;
+  }
+
+  .home-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: end;
+    gap: clamp(2rem, 5vw, 6rem);
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+  }
+
+  .home-hero__grid--text {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero__copy {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .home-hero__title {
+    display: grid;
+    gap: 0.05em;
+    font-size: clamp(3.2rem, 8.4vw, 9rem);
+    max-width: 8.5ch;
+  }
+
+  .home-hero__title .is-accent {
+    color: var(--accent);
+  }
+
+  .home-hero__subtitle {
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.75;
+  }
+
+  .home-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .home-hero__actions {
+    margin-top: 0.5rem;
+  }
+
+  .home-hero__visual {
+    animation: float-soft 9s ease-in-out infinite;
+  }
+
+  .home-hero__project {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .home-hero__project:hover {
+    transform: translateY(-7px);
+  }
+
+  .home-hero__project :global(.media-frame) {
+    transition: box-shadow 420ms var(--ease-out);
+  }
+
+  .home-hero__project:hover :global(.media-frame) {
+    box-shadow:
+      0 34px 100px rgba(0, 0, 0, 0.48),
+      0 0 0 1px var(--accent);
+  }
+
+  .home-hero__visual-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.85rem;
+    color: var(--muted);
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+
+  .home-hero__visual-meta .mono:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .home-hero__placeholder {
+    aspect-ratio: 16 / 11;
+    border: 1px solid var(--line);
+    background: linear-gradient(130deg, rgba(255, 255, 255, 0.08), transparent 55%);
+  }
+
+  .ticker {
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.018);
+  }
+
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker__copy {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .ticker__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 1.6rem;
+    color: var(--muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .ticker__item i {
+    width: 0.34rem;
+    height: 0.34rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .home-hero__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .home-hero__visual {
+      max-width: 42rem;
+      animation: none;
+    }
+
+    .home-hero__title {
+      max-width: 10ch;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .home-hero__visual-meta {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero__visual,
+    .ticker__track {
+      animation: none;
+    }
+  }
+</style>

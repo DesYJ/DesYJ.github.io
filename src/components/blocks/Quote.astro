@@ -1,0 +1,48 @@
+---
+import type { PageSection } from '../../lib/content';
+
+type QuoteSection = Extract<PageSection, { type: 'quote' }>;
+
+interface Props {
+  section: QuoteSection;
+}
+
+const { section } = Astro.props;
+---
+
+<section class="section section--tight quote-block">
+  <div class="container reveal">
+    <p class="quote-block__mark" aria-hidden="true">“</p>
+    <blockquote class="quote-block__quote display">
+      {section.quote}
+    </blockquote>
+    {section.source && <p class="quote-block__source mono">— {section.source}</p>}
+  </div>
+</section>
+
+<style>
+  .quote-block {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .quote-block__mark {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.5;
+  }
+
+  .quote-block__quote {
+    max-width: 24ch;
+    margin-top: 1.2rem;
+    font-size: clamp(2.2rem, 5vw, 5.4rem);
+    font-weight: 500;
+    line-height: 1.02;
+  }
+
+  .quote-block__source {
+    margin-top: 1.6rem;
+    color: var(--muted);
+  }
+</style>
