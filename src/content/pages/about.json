@@ -31,6 +31,13 @@
                          "highlight":  "先把东西做出来，再让它准确，最后让它好看。"
                      },
                      {
+                         "type":  "mediaBreak",
+                         "image":  "/media/site/og.jpg",
+                         "alt":  "DesYJ 作品集分享图，包含 Mocap Action Demo 画面和标题",
+                         "caption":  "Night Gallery / 2026",
+                         "variant":  "contained"
+                     },
+                     {
                          "type":  "timeline",
                          "title":  "轨迹",
                          "intro":  "下面的时间线只记录能和项目对应的节点，不写成一份漂亮的履历。",
