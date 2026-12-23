@@ -1,9 +1,9 @@
 ---
-slug: "sucklood-project-plan"
+slug: sucklood-project-plan
 title: Sucklood 独立游戏项目排期
 year: 2025
 type: 团队项目练习
-status: published
+status: draft
 featured: false
 order: 7
 roles:
@@ -11,8 +11,6 @@ roles:
 cover: ./cover.png
 coverAlt: SucKlood 独立游戏项目排期表
 summary: 用一张排期表把程序、美术、音乐和功能拆解同步起来。
-roleOverrides: []
-gallery: []
 tools:
   - 表格
   - 信息排版
@@ -20,7 +18,6 @@ tools:
 credits:
   - name: Sucklood 小组
     role: 程序 / 美术 / 策划 / 音乐
-links: []
 outcome: 把 Unity 学习、角色逻辑、地图、战斗、UI 与音乐拆成可追踪的周计划。
 ---
 
