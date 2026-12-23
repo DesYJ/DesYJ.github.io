@@ -11,7 +11,7 @@ roles:
   - ai
 cover: ./cover.jpg
 coverAlt: 夏的像素角色表：正面、侧面、背面、表情和动作
-summary: 在 Imma 项目里，用 AI 辅助清理、修复像素角色与行走帧，再手工统一比例、表情和切片。
+summary: 在 Imma 项目里，用 AI 辅助交流与设计、手动与使用工具修复像素角色，再统一比例和切片。
 roleOverrides:
   - role: painting
     summary: 像素角色修复：表情、三视图、行走切片和像素边缘清理。
@@ -22,24 +22,33 @@ gallery:
     alt: 夏的决定版本aicg角色表：四面、表情、动作和战斗特效
     caption: 修复前的“四面未完美”角色表，不保留保留表情、动作和特效。
   - image: 正面修完_perfect_54x122_1x.png
-    alt: 角色：夏，完美像素后的完整像素角色立绘
+    alt: 角色：夏，完美像素后的完整像素正面角色立绘
     caption: 修复后的夏：轮廓、头发和服装的像素边缘更干净。
-  - image: ./qining.jpg
-    alt: 七柠角色动作 sprite sheet
-    caption: 七柠：多帧动作 sprite sheet，用于检查帧与帧之间的一致性。
+  - image: 侧面去噪_perfect_42x110_1x.png
+    alt: 角色：夏，完美像素后的完整像素侧面角色立绘
+    caption: 修复后的夏：轮廓、头发和服装的像素边缘更干净。
+  - image: 背面修完_perfect_63x126_1x.png
+    alt: 角色：夏，完美像素后的完整像素背面角色立绘
+    caption: 修复后的夏：轮廓、头发和服装的像素边缘更干净。
+  - image: 汐禾正面_perfect_62x128_1x.png
+    alt: 角色：汐禾，完美像素后的完整像素正面角色立绘
+    caption: 修复后的汐禾：轮廓、头发和服装的像素边缘更干净。
+  - image: 汐禾侧面_perfect_26x108_1x.png
+    alt: 角色：汐禾，完美像素后的完整像素侧面角色立绘
+    caption: 修复后的汐禾：轮廓、头发和服装的像素边缘更干净。
 tools:
   - Aseprite
   - Photoshop
   - AI 辅助工具
+  - 完美像素比例统一工具
 credits:
   - name: Des_YJ
     role: 像素修复 / 角色设计
-outcome: 留下修复前后的夏角色表、行走切片和七柠 sprite sheet；AI 只做辅助，最终由手工筛选和修整。
 ---
 
 ## 项目
 
-Imma 是一组像素角色项目。重点不是“生成一张像素图”，而是把旧的、未完成或边缘不干净的角色表，整理成可以继续做动画的像素角色。
+Imma 是一组像素角色项目。重点不是“生成一张像素图”，而是把aicg的、未完成或边缘不干净的角色表，整理成可以继续做动画的像素角色。
 
 ## 我做了什么
 
