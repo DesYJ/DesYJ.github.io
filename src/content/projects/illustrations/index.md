@@ -1,5 +1,5 @@
 ---
-slug: "illustrations"
+slug: illustrations
 title: 桃瑞斯商单 / 商单与角色插画
 year: 2026
 type: 插画选辑 / 商单与角色
@@ -9,7 +9,7 @@ order: 0
 roles:
   - painting
 cover: ./cover.jpg
-coverAlt: 桃瑞斯商单：雪林中的白发角色头像
+coverAlt: 桃瑞斯商单
 summary: 以桃瑞斯商单为主，收录太刀使商单、Фростлиф、霜叶泳装、地雷瑞瑞、tomina、霜叶写歌等角色插画。
 roleOverrides:
   - role: painting
@@ -18,9 +18,6 @@ gallery:
   - image: ./taorui.jpg
     alt: 桃瑞斯商单完整头像：雪林中的白发蓝眼角色
     caption: 桃瑞斯商单：雪林、黑色毛帽与白发角色的完整头像。
-  - image: ./tadaoshi.jpg
-    alt: 太刀使商单：室内场景里抱着花束的长发角色
-    caption: 太刀使商单：室内光影、花束和角色姿态。
   - image: ./frostleaf.jpg
     alt: Фростлиф角色插画：冷色街景中的白发红眼角色
     caption: Фростлиф：冷色街景、手写文字和竖幅构图。
@@ -47,7 +44,6 @@ credits:
     role: 同人角色原型
   - name: Des_YJ
     role: 插画 / 角色设计
-links: []
 outcome: 7 张代表插画已整理进项目；商业委托与同人作品保留委托方/原型署名。
 ---
 
