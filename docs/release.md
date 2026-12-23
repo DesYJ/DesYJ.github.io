@@ -9,8 +9,11 @@
 - 旧站备份：分支 `legacy-hexo-2025-04`、标签 `legacy-hexo-2025-04-20`
 - 备份时旧站 `main` HEAD：`047676997a86048d9019cf2bdb789d146c8f0b67`
 - 旧 Pages 配置：从 `main` 根目录 legacy 构建
+- 当前 Pages 配置：GitHub Actions（`build_type: workflow`），2026-12-23 已切换并成功部署
 - 旧站首页快照：`docs/legacy-home-2025-04.html`
 - 旧 Pages 配置快照：`docs/legacy-pages-config.json`
+
+最近一次成功部署：`Deploy to GitHub Pages` 在 `main` 上完成 build、deploy 和 smoke；线上 <https://desyj.github.io/> 返回新站。
 
 ## 正常发布流程
 
