@@ -1,5 +1,5 @@
 ---
-slug: "yolo26-vehicle-detection"
+slug: yolo26-vehicle-detection
 title: 道路车辆检测与计数系统
 year: 2026
 type: 课程项目 / 小组
@@ -16,11 +16,8 @@ summary: 用 YOLO26 与多目标跟踪，把道路视频里的车辆检测、分
 roleOverrides:
   - role: code
     summary: 从数据、训练、ONNX 到 WPF 界面的课程项目，覆盖检测、跟踪与越线计数链路。
-  - role: ui
-    summary: 检测结果、计数、参数与状态集中在同一个可操作窗口。
   - role: ai
     summary: YOLO26 微调、置信度/NMS/输入尺寸对比与训练评测；mAP50 0.7228，mAP50-95 0.5649。
-gallery: []
 tools:
   - Python
   - YOLO26
@@ -32,7 +29,6 @@ tools:
 credits:
   - name: 2024 级本科人工智能 5 班 第 3 组
     role: 课程项目
-links: []
 outcome: 模型、计数链路与桌面界面都留下了可复查的实验和演示记录。
 ---
 
