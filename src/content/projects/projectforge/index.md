@@ -1,5 +1,5 @@
 ---
-slug: "projectforge"
+slug: projectforge
 title: 匠心 / ProjectForge
 year: 2026
 type: Unity 游戏项目 / 团队
@@ -18,9 +18,8 @@ roleOverrides:
   - role: painting
     summary: 主视觉、焚炉背景、魔女角色、道具与 PNG 图标。
 gallery:
-  - image: ./potion.jpg
-    alt: 匠心药剂工坊界面：Potion Craft 标题与药剂瓶插画
-    caption: 药剂工坊：Potion Craft 标题、环形天平与药剂瓶。
+  - image: cover.jpg
+    alt: 匠心药剂工坊界面
   - image: ./panel.png
     alt: 匠心锻造台主面板框架：羊皮纸窗口、物品格与铁砧
     caption: 锻造台主面板：空白格子与羊皮纸窗口的组件拆解。
@@ -36,7 +35,6 @@ credits:
     role: Unity 游戏项目
   - name: Des_YJ
     role: UI / 角色与场景美术
-links: []
 outcome: 本地有可运行构建、4K 主页面与 360+ 张 UI/角色/场景资源；尚未把全部分支细节公开。
 ---
 
@@ -48,6 +46,7 @@ outcome: 本地有可运行构建、4K 主页面与 360+ 张 UI/角色/场景资
 
 - 游戏主页面：“铸魂熔心”标题、锻炉与人物插画。
 - 锻造台、主面板、任务栏、物品格子和药剂工坊的界面布局。
+整体风格的统一与修缮。
 - 魔女角色、武器、图标、道具与场景 UI 素材。
 - 将 UI 拆成可复用的窗口、按钮、边框和格子组件。
 
