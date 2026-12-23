@@ -1,0 +1,22 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  intro?: string;
+}
+
+const { kicker, title, intro } = Astro.props;
+---
+
+<header class="section-head reveal">
+  <div>
+    {kicker && <p class="eyebrow">{kicker}</p>}
+    <h2 class="display section-head__title">{title}</h2>
+  </div>
+  {(intro || Astro.slots.has('side')) && (
+    <div class="section-head__side">
+      {intro && <p>{intro}</p>}
+      <slot name="side" />
+    </div>
+  )}
+</header>

@@ -1,0 +1,26 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import RoleRow from '../RoleRow.astro';
+import type { PageSection, RoleCard } from '../../lib/content';
+
+type RoleIndexSection = Extract<PageSection, { type: 'roleIndex' }>;
+
+interface Props {
+  section: RoleIndexSection;
+  roleCards: RoleCard[];
+}
+
+const { section, roleCards } = Astro.props;
+---
+
+<section class="section section--tight role-index" id="roles">
+  <div class="container">
+    <SectionHeader kicker="ROLE INDEX" title={section.title} intro={section.intro} />
+
+    <div class="role-index__rows">
+      {roleCards.map((card) => (
+        <RoleRow role={card.role} count={card.count} cover={card.cover} />
+      ))}
+    </div>
+  </div>
+</section>

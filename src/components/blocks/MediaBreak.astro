@@ -1,0 +1,70 @@
+---
+import Media from '../Media.astro';
+import MediaFrame from '../MediaFrame.astro';
+import type { PageSection } from '../../lib/content';
+
+type MediaBreakSection = Extract<PageSection, { type: 'mediaBreak' }>;
+
+interface Props {
+  section: MediaBreakSection;
+}
+
+const { section } = Astro.props;
+---
+
+<section class:list={['media-break', `media-break--${section.variant}`]}>
+  {section.variant === 'full' ? (
+    <figure class="media-break__full reveal">
+      <div class="media-break__full-media">
+        <Media image={section.image} alt={section.alt} fit="cover" sizes="100vw" />
+      </div>
+      {section.caption && <figcaption class="media-break__caption mono">{section.caption}</figcaption>}
+    </figure>
+  ) : (
+    <div class="container">
+      <figure class="reveal">
+        <MediaFrame ratio="16 / 9">
+          <Media image={section.image} alt={section.alt} fit="contain" sizes="(max-width: 900px) 100vw, 70vw" />
+        </MediaFrame>
+        {section.caption && <figcaption class="media-break__caption mono">{section.caption}</figcaption>}
+      </figure>
+    </div>
+  )}
+</section>
+
+<style>
+  .media-break {
+    padding-block: clamp(2rem, 5vw, 5rem);
+  }
+
+  .media-break--full {
+    padding-inline: 0;
+  }
+
+  .media-break__full {
+    margin: 0;
+  }
+
+  .media-break__full-media {
+    height: clamp(18rem, 58vw, 46rem);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .media-break__full-media :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .media-break__caption {
+    margin-top: 0.85rem;
+    color: var(--dim);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  .media-break--full .media-break__caption {
+    padding-inline: var(--gutter);
+  }
+</style>

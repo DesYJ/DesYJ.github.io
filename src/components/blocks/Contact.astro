@@ -1,0 +1,64 @@
+---
+import type { PageSection, SiteSettings } from '../../lib/content';
+
+type ContactSection = Extract<PageSection, { type: 'contact' }>;
+
+interface Props {
+  section: ContactSection;
+  site: SiteSettings;
+}
+
+const { section, site } = Astro.props;
+---
+
+<section class="section contact-block" id="contact">
+  <div class="container contact-block__inner reveal">
+    <p class="eyebrow">CONTACT</p>
+    <h2 class="display contact-block__title">{section.title}</h2>
+    <p class="contact-block__body">{section.body}</p>
+
+    <div class="contact-block__actions">
+      <a class="btn btn--solid" href={`mailto:${site.email}`}>{site.email}</a>
+      {site.socials.map((social) => (
+        <a class="btn" href={social.url} target="_blank" rel="noreferrer">{social.label} ↗</a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-block {
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(700px 300px at 50% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+  }
+
+  .contact-block__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-block__title {
+    max-width: 15ch;
+    margin-top: 1.1rem;
+    font-size: clamp(3rem, 7vw, 7rem);
+  }
+
+  .contact-block__body {
+    max-width: 58ch;
+    margin-top: 1.4rem;
+    color: var(--muted);
+    font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+    line-height: 1.75;
+  }
+
+  .contact-block__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.2rem;
+  }
+</style>

@@ -1,0 +1,466 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Media from '../../components/Media.astro';
+import MediaFacade from '../../components/MediaFacade.astro';
+import MediaFrame from '../../components/MediaFrame.astro';
+import Tag from '../../components/Tag.astro';
+import {
+  getPublishedProjects,
+  getRoleMap,
+  projectPath,
+  projectRoleIds,
+  projectSlug,
+  type ProjectEntry,
+  type RoleEntry,
+} from '../../lib/content';
+import { modelEmbedUrl, videoEmbedUrl } from '../../lib/embed';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects();
+  return projects.map((project, index) => ({
+    params: { slug: projectSlug(project) },
+    props: {
+      project,
+      nextProject: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectEntry;
+  nextProject: ProjectEntry;
+}
+
+const { project, nextProject } = Astro.props;
+const { Content } = await render(project);
+const roleMap = await getRoleMap();
+const roleEntries = projectRoleIds(project)
+  .map((slug) => roleMap.get(slug))
+  .filter((role): role is RoleEntry => Boolean(role));
+const accent = roleEntries[0]?.data.accent ?? 'cyan';
+const videoSrc = project.data.video ? videoEmbedUrl(project.data.video) : null;
+const modelSrc = project.data.model ? modelEmbedUrl(project.data.model) : null;
+---
+
+<BaseLayout
+  title={project.data.title}
+  description={project.data.summary}
+  image={project.data.cover.src}
+  type="article"
+  accent={accent}
+>
+  <article class="project-page">
+    <header class="project-page__hero">
+      <div class="container">
+        <a class="project-page__back mono" href="/work/">← All work</a>
+
+        <div class="project-page__meta-row">
+          {roleEntries.map((role) => (
+            <a class="mono" href={`/roles/${role.id}/`}>{role.data.name}</a>
+          ))}
+          <span class="mono">{project.data.year}</span>
+          <span class="mono">{project.data.type}</span>
+        </div>
+
+        <h1 class="display project-page__title">{project.data.title}</h1>
+        <p class="project-page__summary">{project.data.summary}</p>
+      </div>
+
+      <div class="container project-page__cover reveal">
+        <MediaFrame ratio="16 / 9">
+          <Media image={project.data.cover} alt={project.data.coverAlt} loading="eager" fit="cover" sizes="(max-width: 900px) 100vw, 90vw" />
+        </MediaFrame>
+      </div>
+
+      <div class="container project-page__facts">
+        <div>
+          <p class="mono">Tools</p>
+          <div class="project-page__tags">
+            {project.data.tools.map((tool) => <Tag label={tool} />)}
+          </div>
+        </div>
+        <div class="project-page__roles">
+          <p class="mono">Roles</p>
+          <ul>
+            {roleEntries.map((role) => (
+              <li>
+                <a href={`/roles/${role.id}/`}>{role.data.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    {project.data.gallery.length > 0 && (
+      <section class="section project-page__gallery">
+        <div class="container">
+          <div class="project-page__gallery-head">
+            <p class="eyebrow">PROCESS / DETAILS</p>
+            <p class="mono">{String(project.data.gallery.length).padStart(2, '0')} images</p>
+          </div>
+
+          <div class="project-page__gallery-grid">
+            {project.data.gallery.map((item, index) => (
+              <figure class="project-page__figure reveal" style={`--reveal-delay: ${index * 70}ms`}>
+                <MediaFrame ratio={`${item.image.width} / ${item.image.height}`}>
+                  <Media image={item.image} alt={item.alt} fit="contain" sizes="(max-width: 900px) 100vw, 70vw" />
+                </MediaFrame>
+                {item.caption && <figcaption class="mono">{item.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section project-page__story">
+      <div class="container project-page__story-grid">
+        <div class="project-page__story-aside">
+          <p class="eyebrow">STORY</p>
+        </div>
+        <div class="prose reveal">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    {(videoSrc || project.data.video || modelSrc || project.data.model) && (
+      <section class="section project-page__media">
+        <div class="container">
+          <div class="project-page__media-grid">
+            {videoSrc && project.data.video ? (
+              <div>
+                <p class="eyebrow">VIDEO</p>
+                <MediaFacade
+                  src={videoSrc}
+                  title={project.data.video.title}
+                  label="播放视频"
+                  poster={project.data.cover.src}
+                />
+              </div>
+            ) : project.data.video ? (
+              <div>
+                <p class="eyebrow">VIDEO</p>
+                <a class="btn" href={project.data.video.url} target="_blank" rel="noreferrer">{project.data.video.title} ↗</a>
+              </div>
+            ) : null}
+
+            {modelSrc && project.data.model ? (
+              <div>
+                <p class="eyebrow">3D</p>
+                <MediaFacade src={modelSrc} title={project.data.model.title} label="查看 3D" />
+              </div>
+            ) : project.data.model ? (
+              <div>
+                <p class="eyebrow">3D</p>
+                <a class="btn" href={project.data.model.url} target="_blank" rel="noreferrer">{project.data.model.title} ↗</a>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {project.data.outcome && (
+      <section class="section project-page__outcome">
+        <div class="container project-page__story-grid">
+          <div class="project-page__story-aside">
+            <p class="eyebrow">OUTCOME</p>
+          </div>
+          <p class="project-page__outcome-text reveal">{project.data.outcome}</p>
+        </div>
+      </section>
+    )}
+
+    {(project.data.credits.length > 0 || project.data.links.length > 0) && (
+      <section class="section section--tight project-page__credits">
+        <div class="container project-page__credits-grid">
+          {project.data.credits.length > 0 && (
+            <div>
+              <p class="eyebrow">CREDITS</p>
+              <ul>
+                {project.data.credits.map((credit) => (
+                  <li>
+                    <span>{credit.name}</span>
+                    <span class="mono">{credit.role}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.data.links.length > 0 && (
+            <div>
+              <p class="eyebrow">LINKS</p>
+              <div class="btn-row">
+                {project.data.links.map((link) => (
+                  <a class="btn" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <a class="project-next" href={projectPath(nextProject)}>
+      <span class="container project-next__inner">
+        <span class="mono">Next project</span>
+        <span class="display project-next__title">{nextProject.data.title} →</span>
+      </span>
+    </a>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-page__hero {
+    padding-top: clamp(2rem, 5vw, 4rem);
+    padding-bottom: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .project-page__back {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .project-page__back:hover {
+    color: var(--paper);
+  }
+
+  .project-page__meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    margin-top: clamp(2rem, 5vw, 4rem);
+    color: var(--muted);
+  }
+
+  .project-page__meta-row a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .project-page__title {
+    max-width: 18ch;
+    margin-top: 1rem;
+    font-size: clamp(2.8rem, 6.5vw, 7.2rem);
+  }
+
+  .project-page__summary {
+    max-width: 60ch;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+    line-height: 1.75;
+  }
+
+  .project-page__cover {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .project-page__facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .project-page__facts .mono {
+    color: var(--dim);
+    font-size: 0.62rem;
+  }
+
+  .project-page__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+  }
+
+  .project-page__roles ul {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 0.7rem;
+  }
+
+  .project-page__roles a {
+    color: var(--paper);
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  .project-page__roles a:hover {
+    color: var(--accent);
+  }
+
+  .project-page__gallery {
+    border-top: 1px solid var(--line);
+  }
+
+  .project-page__gallery-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .project-page__gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .project-page__figure:first-child:nth-last-child(3),
+  .project-page__figure:first-child:nth-last-child(3) + .project-page__figure {
+    grid-column: span 1;
+  }
+
+  .project-page__figure figcaption {
+    margin-top: 0.75rem;
+    color: var(--dim);
+    font-size: 0.62rem;
+    line-height: 1.5;
+  }
+
+  .project-page__story {
+    border-top: 1px solid var(--line);
+  }
+
+  .project-page__story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.28fr) minmax(0, 0.72fr);
+    gap: clamp(1.5rem, 5vw, 6rem);
+    align-items: start;
+  }
+
+  .project-page__story-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+
+  .project-page__media {
+    border-top: 1px solid var(--line);
+  }
+
+  .project-page__media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .project-page__media-grid .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .project-page__outcome {
+    border-top: 1px solid var(--line);
+  }
+
+  .project-page__outcome-text {
+    max-width: 60ch;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+
+  .project-page__credits {
+    border-top: 1px solid var(--line);
+  }
+
+  .project-page__credits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 4rem;
+  }
+
+  .project-page__credits ul {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .project-page__credits li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--paper);
+    font-size: 0.92rem;
+  }
+
+  .project-page__credits .mono {
+    color: var(--dim);
+    font-size: 0.6rem;
+  }
+
+  .project-next {
+    display: block;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--paper);
+    text-decoration: none;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease;
+  }
+
+  .project-next:hover {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .project-next__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .project-next__title {
+    max-width: 22ch;
+    font-size: clamp(1.7rem, 3.8vw, 3.6rem);
+    text-align: right;
+  }
+
+  @media (max-width: 800px) {
+    .project-page__gallery-grid,
+    .project-page__story-grid,
+    .project-page__media-grid,
+    .project-page__credits-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-page__story-aside {
+      position: static;
+    }
+
+    .project-page__media-grid {
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .project-next__inner {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .project-next__title {
+      text-align: left;
+    }
+  }
+</style>

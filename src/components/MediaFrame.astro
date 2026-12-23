@@ -1,0 +1,49 @@
+---
+interface Props {
+  ratio?: string;
+  class?: string;
+  padded?: boolean;
+}
+
+const { ratio, class: className, padded = true } = Astro.props;
+---
+
+<div
+  class:list={['media-frame', padded && 'media-frame--padded', className]}
+  style={ratio ? `--frame-ratio: ${ratio}` : undefined}
+>
+  <div class="media-frame__inner">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .media-frame {
+    background: var(--paper);
+    box-shadow:
+      0 24px 80px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .media-frame--padded {
+    padding: clamp(0.45rem, 1.2vw, 1.1rem);
+  }
+
+  .media-frame__inner {
+    overflow: hidden;
+    background: #15161a;
+    aspect-ratio: var(--frame-ratio, auto);
+  }
+
+  .media-frame__inner > :global(img),
+  .media-frame__inner > :global(picture),
+  .media-frame__inner > :global(video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .media-frame__inner > :global(.media--contain) {
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,401 @@
+# Sveltia CMS config for the DesYJ portfolio.
+# The content files in src/content are the single source of truth.
+backend:
+  name: github
+  repo: DesYJ/DesYJ.github.io
+  branch: main
+  commit_messages:
+    create: 'cms: create {{collection}} {{slug}}'
+    update: 'cms: update {{collection}} {{slug}}'
+    delete: 'cms: delete {{collection}} {{slug}}'
+    uploadMedia: 'cms: upload {{path}}'
+    deleteMedia: 'cms: delete {{path}}'
+
+media_folder: public/media/site
+public_folder: /media/site
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: projects
+    label: 作品
+    label_singular: 作品
+    folder: src/content/projects
+    path: '{{slug}}/index'
+    slug: '{{fields.slug}}'
+    format: yaml-frontmatter
+    extension: md
+    media_folder: ''
+    public_folder: ''
+    identifier_field: title
+    fields:
+      - name: slug
+        label: URL 标识
+        widget: string
+        required: true
+        pattern: ['^[A-Za-z0-9\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff_-]*$', '只用字母、数字、中文、短横线和下划线']
+        hint: 修改后会改变项目 URL，并同步更新引用它的关系。
+      - { name: title, label: 标题, widget: string, required: true }
+      - { name: year, label: 年份, widget: number, value_type: int, required: true, min: 2020, max: 2099 }
+      - { name: type, label: 类型, widget: string, required: true, hint: 例如：个人项目 / 课程项目 / 团队项目 }
+      - name: status
+        label: 状态
+        widget: select
+        required: true
+        options:
+          - { label: 草稿（不公开）, value: draft }
+          - { label: 已发布, value: published }
+      - { name: featured, label: 首页精选, widget: boolean, default: false }
+      - { name: order, label: 排序（越小越前）, widget: number, value_type: int, default: 0 }
+      - name: roles
+        label: 所属职业
+        widget: relation
+        collection: roles
+        value_field: '{{slug}}'
+        display_fields: [name]
+        multiple: true
+        min: 1
+        required: true
+      - { name: cover, label: 封面图, widget: image, required: true }
+      - { name: coverAlt, label: 封面替代文本, widget: string, required: true, hint: 描述画面，而不是写“封面”。 }
+      - { name: summary, label: 一句话摘要, widget: text, required: true }
+      - name: roleOverrides
+        label: 按职业改写简介
+        widget: list
+        required: false
+        collapsed: true
+        fields:
+          - name: role
+            label: 职业
+            widget: relation
+            collection: roles
+            value_field: '{{slug}}'
+            display_fields: [name]
+            required: true
+          - { name: summary, label: 简介, widget: text, required: true }
+      - { name: body, label: 项目正文, widget: markdown, required: false }
+      - name: gallery
+        label: 画廊
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{alt}}'
+        fields:
+          - { name: image, label: 图片, widget: image, required: true }
+          - { name: alt, label: 替代文本, widget: string, required: true }
+          - { name: caption, label: 图注, widget: string, required: false }
+      - { name: tools, label: 工具, widget: list, required: false, default: [] }
+      - name: credits
+        label: 参与与素材
+        widget: list
+        required: false
+        collapsed: true
+        fields:
+          - { name: name, label: 名称, widget: string, required: true }
+          - { name: role, label: 角色/说明, widget: string, required: true }
+      - name: links
+        label: 外部链接
+        widget: list
+        required: false
+        collapsed: true
+        fields:
+          - { name: label, label: 文本, widget: string, required: true }
+          - { name: url, label: URL, widget: string, required: true }
+      - name: video
+        label: 外链视频
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - name: provider
+            label: 平台
+            widget: select
+            required: true
+            options: [bilibili, youtube, external]
+          - { name: url, label: 视频 URL, widget: string, required: true }
+          - { name: title, label: 视频标题, widget: string, required: true }
+      - name: model
+        label: 外部 3D
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - name: provider
+            label: 平台
+            widget: select
+            required: true
+            options: [sketchfab, external]
+          - { name: title, label: 3D 标题, widget: string, required: true }
+          - { name: url, label: 3D URL, widget: string, required: true }
+      - { name: outcome, label: 结果与复盘, widget: text, required: false }
+
+  - name: notes
+    label: Notes
+    label_singular: Note
+    folder: src/content/notes
+    path: '{{slug}}/index'
+    slug: '{{fields.slug}}'
+    format: yaml-frontmatter
+    extension: md
+    media_folder: public/media/notes
+    public_folder: /media/notes
+    identifier_field: title
+    fields:
+      - name: slug
+        label: URL 标识
+        widget: string
+        required: true
+        pattern: ['^[A-Za-z0-9\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff_-]*$', '只用字母、数字、中文、短横线和下划线']
+      - { name: title, label: 标题, widget: string, required: true }
+      - { name: date, label: 日期, widget: datetime, required: true, type: date }
+      - name: status
+        label: 状态
+        widget: select
+        required: true
+        options:
+          - { label: 草稿（不公开）, value: draft }
+          - { label: 已发布, value: published }
+      - { name: legacy, label: 旧站存档, widget: boolean, default: false }
+      - { name: legacyPath, label: 旧 URL 路径, widget: string, required: false, hint: 例如 /2025/03/17/sucklood/，只有迁移文章需要。 }
+      - { name: tags, label: 标签, widget: list, required: false, default: [] }
+      - { name: excerpt, label: 摘要, widget: text, required: true }
+      - { name: cover, label: 封面图（可选）, widget: image, required: false }
+      - { name: body, label: 正文, widget: markdown, required: true }
+
+  - name: roles
+    label: 职业
+    label_singular: 职业
+    folder: src/content/roles
+    slug: '{{fields.slug}}'
+    format: yaml-frontmatter
+    extension: md
+    identifier_field: name
+    fields:
+      - name: slug
+        label: URL 标识
+        widget: string
+        required: true
+        pattern: ['^[A-Za-z0-9\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff_-]*$', '只用字母、数字、中文、短横线和下划线']
+      - { name: name, label: 中文名称, widget: string, required: true }
+      - { name: englishName, label: 英文名称, widget: string, required: true }
+      - { name: order, label: 排序（越小越前）, widget: number, value_type: int, required: true }
+      - { name: tagline, label: 一句话定位, widget: text, required: true }
+      - { name: intro, label: 角色介绍, widget: text, required: true }
+      - name: accent
+        label: 强调色
+        widget: select
+        required: true
+        options:
+          - { label: 青色 / cyan, value: cyan }
+          - { label: 珊瑚 / coral, value: coral }
+          - { label: 琥珀 / amber, value: amber }
+          - { label: 黄色 / yellow, value: yellow }
+          - { label: 青柠 / lime, value: lime }
+          - { label: 紫色 / violet, value: violet }
+      - { name: tools, label: 工具, widget: list, required: false, default: [] }
+      - { name: capabilities, label: 能力, widget: list, required: false, default: [] }
+      - name: projectOrder
+        label: 项目排序
+        widget: relation
+        collection: projects
+        value_field: '{{slug}}'
+        display_fields: [title]
+        multiple: true
+        required: false
+        hint: 只影响排序；项目是否属于这个职业，由项目的“所属职业”决定。
+      - name: status
+        label: 状态
+        widget: select
+        required: true
+        options:
+          - { label: 草稿（不公开）, value: draft }
+          - { label: 已发布, value: published }
+
+  - name: pages
+    label: 页面
+    label_singular: 页面
+    folder: src/content/pages
+    slug: '{{fields.slug}}'
+    format: json
+    extension: json
+    create: false
+    delete: false
+    identifier_field: title
+    fields:
+      - { name: slug, label: URL 标识, widget: string, required: true, readonly: true }
+      - { name: title, label: 页面标题, widget: string, required: true }
+      - { name: description, label: SEO 描述, widget: text, required: false }
+      - name: sections
+        label: 页面区块
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+          - name: hero
+            label: 首屏 Hero
+            fields:
+              - { name: eyebrow, label: 小标题, widget: string, required: false }
+              - { name: title, label: 主标题（用换行分段）, widget: text, required: true }
+              - { name: subtitle, label: 副标题, widget: text, required: false }
+              - { name: tags, label: 标签, widget: list, required: false, default: [] }
+              - name: featuredProject
+                label: 精选项目
+                widget: relation
+                collection: projects
+                value_field: '{{slug}}'
+                display_fields: [title]
+                required: false
+              - name: primaryCta
+                label: 主按钮
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: label, label: 文本, widget: string, required: true }
+                  - { name: url, label: 链接, widget: string, required: true }
+              - name: secondaryCta
+                label: 次按钮
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: label, label: 文本, widget: string, required: true }
+                  - { name: url, label: 链接, widget: string, required: true }
+          - name: roleIndex
+            label: 职业入口
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: intro, label: 说明, widget: text, required: false }
+          - name: featuredWork
+            label: 精选作品
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: intro, label: 说明, widget: text, required: false }
+              - name: variant
+                label: 版式
+                widget: select
+                options:
+                  - { label: 马赛克 / mosaic, value: mosaic }
+                  - { label: 网格 / grid, value: grid }
+                  - { label: 列表 / list, value: list }
+                default: mosaic
+              - name: projects
+                label: 项目（按顺序）
+                widget: relation
+                collection: projects
+                value_field: '{{slug}}'
+                display_fields: [title]
+                multiple: true
+                required: false
+          - name: statement
+            label: 宣言
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: body, label: 正文, widget: text, required: true }
+              - { name: highlight, label: 高亮句, widget: text, required: false }
+          - name: process
+            label: 工作流程
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: intro, label: 说明, widget: text, required: false }
+              - name: steps
+                label: 步骤
+                widget: list
+                required: false
+                collapsed: true
+                fields:
+                  - { name: title, label: 标题, widget: string, required: true }
+                  - { name: text, label: 说明, widget: text, required: true }
+          - name: quote
+            label: 引用
+            fields:
+              - { name: quote, label: 引用内容, widget: text, required: true }
+              - { name: source, label: 出处, widget: string, required: false }
+          - name: notesStrip
+            label: 最新 Notes
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: count, label: 显示数量, widget: number, value_type: int, required: false, default: 3, min: 1, max: 6 }
+          - name: aboutStrip
+            label: About 入口
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: body, label: 正文, widget: text, required: true }
+              - { name: image, label: 图片（可选）, widget: image, required: false }
+              - { name: ctaLabel, label: 按钮文本, widget: string, required: false }
+              - { name: ctaUrl, label: 按钮链接, widget: string, required: false }
+          - name: contact
+            label: 联系
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: body, label: 正文, widget: text, required: true }
+          - name: mediaBreak
+            label: 全幅画框
+            fields:
+              - { name: image, label: 图片, widget: image, required: true }
+              - { name: alt, label: 替代文本, widget: string, required: true }
+              - { name: caption, label: 图注, widget: string, required: false }
+              - name: variant
+                label: 版式
+                widget: select
+                options:
+                  - { label: 画框 / contained, value: contained }
+                  - { label: 全幅 / full, value: full }
+                default: contained
+          - name: timeline
+            label: 时间线
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: intro, label: 说明, widget: text, required: false }
+              - name: items
+                label: 节点
+                widget: list
+                required: false
+                collapsed: true
+                fields:
+                  - { name: year, label: 年份, widget: string, required: true }
+                  - { name: title, label: 标题, widget: string, required: true }
+                  - { name: description, label: 说明, widget: text, required: true }
+          - name: toolkit
+            label: 工具与能力
+            fields:
+              - { name: title, label: 标题, widget: string, required: true }
+              - { name: intro, label: 说明, widget: text, required: false }
+              - name: groups
+                label: 分组
+                widget: list
+                required: false
+                collapsed: true
+                fields:
+                  - { name: label, label: 分组名, widget: string, required: true }
+                  - { name: items, label: 工具/能力, widget: list, required: false, default: [] }
+
+  - name: settings
+    label: 站点设置
+    files:
+      - name: site
+        label: 站点设置
+        file: src/content/site/site.json
+        fields:
+          - { name: siteName, label: 站点名称, widget: string, required: true }
+          - { name: ownerName, label: 作者名, widget: string, required: true }
+          - { name: title, label: 首页标题, widget: string, required: true }
+          - { name: description, label: 站点描述, widget: text, required: true }
+          - { name: tagline, label: 标语, widget: string, required: true }
+          - { name: availability, label: 可接状态（长）, widget: text, required: true }
+          - { name: availabilityShort, label: 可接状态（短）, widget: string, required: true }
+          - { name: email, label: 邮箱, widget: string, required: true }
+          - { name: location, label: 所在地, widget: string, required: false }
+          - name: socials
+            label: 社交链接
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - { name: label, label: 名称, widget: string, required: true }
+              - { name: url, label: URL, widget: string, required: true }
+          - { name: cvFile, label: CV 文件, widget: file, required: false, hint: 上传到 /media/site 的 PDF 或其他文件。 }
+          - { name: ogImage, label: 默认分享图, widget: image, required: false }
+          - { name: footerNote, label: 页脚说明, widget: string, required: false }

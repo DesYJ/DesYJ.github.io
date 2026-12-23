@@ -1,0 +1,120 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.8.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify content and build
+        run: pnpm verify
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wait for the deployed site
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if curl -fsSL --max-time 20 https://desyj.github.io/ >/dev/null; then
+              exit 0
+            fi
+            echo "Waiting for deployment (attempt ${attempt})..."
+            sleep 10
+          done
+          echo "Site did not become available in time."
+          exit 1
+
+      - name: Smoke check key URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          urls=(
+            "https://desyj.github.io/"
+            "https://desyj.github.io/roles/ui/"
+            "https://desyj.github.io/roles/motion/"
+            "https://desyj.github.io/roles/modeling/"
+            "https://desyj.github.io/roles/painting/"
+            "https://desyj.github.io/roles/code/"
+            "https://desyj.github.io/roles/graphic/"
+            "https://desyj.github.io/work/mocap-action-demo/"
+            "https://desyj.github.io/notes/"
+            "https://desyj.github.io/notes/sucklood/"
+            "https://desyj.github.io/2025/03/17/sucklood/"
+            "https://desyj.github.io/2025/03/30/3-30%E6%9C%88%E8%AE%B0/"
+            "https://desyj.github.io/2025/04/20/4-20%E9%85%92%E6%B2%AB%E7%94%98/"
+            "https://desyj.github.io/2025/03/18/Managing-an-Indie-Game/"
+            "https://desyj.github.io/2025/03/16/hello-world/"
+            "https://desyj.github.io/2025/03/16/Markdown-notes/"
+            "https://desyj.github.io/about/"
+            "https://desyj.github.io/contact/"
+            "https://desyj.github.io/rss.xml"
+            "https://desyj.github.io/sitemap-index.xml"
+            "https://desyj.github.io/admin/index.html"
+          )
+
+          for url in "${urls[@]}"; do
+            code=$(curl -L -sS -o /dev/null -w "%{http_code}" --max-time 20 "$url" || true)
+            echo "${code} ${url}"
+            test "${code}" = "200"
+          done
+
+          missing=$(curl -L -sS -o /dev/null -w "%{http_code}" --max-time 20 "https://desyj.github.io/this-page-should-not-exist/" || true)
+          echo "${missing} /this-page-should-not-exist/"
+          test "${missing}" = "404"

@@ -1,0 +1,66 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import Tag from '../Tag.astro';
+import type { PageSection } from '../../lib/content';
+
+type ToolkitSection = Extract<PageSection, { type: 'toolkit' }>;
+
+interface Props {
+  section: ToolkitSection;
+}
+
+const { section } = Astro.props;
+---
+
+{section.groups.length > 0 && (
+  <section class="section toolkit">
+    <div class="container">
+      <SectionHeader kicker="TOOLKIT" title={section.title} intro={section.intro} />
+
+      <div class="toolkit__grid">
+        {section.groups.map((group, index) => (
+          <div class="toolkit__group reveal" style={`--reveal-delay: ${index * 70}ms`}>
+            <h3 class="toolkit__label">{group.label}</h3>
+            <div class="toolkit__items">
+              {group.items.map((item) => <Tag label={item} />)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .toolkit__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .toolkit__group {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .toolkit__label {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .toolkit__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+
+  @media (max-width: 760px) {
+    .toolkit__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,199 @@
+---
+import Media from './Media.astro';
+import type { RoleEntry } from '../lib/content';
+import { rolePath } from '../lib/content';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  role: RoleEntry;
+  count: number;
+  cover?: ImageMetadata;
+}
+
+const { role, count, cover } = Astro.props;
+const number = String(role.data.order).padStart(2, '0');
+---
+
+<a
+  class="role-row reveal"
+  href={rolePath(role)}
+  style={`--row-accent: var(--accent-${role.data.accent}); --reveal-delay: ${role.data.order * 50}ms`}
+  aria-label={`${role.data.name}，${count} 个项目`}
+>
+  <span class="role-row__number mono">{number}</span>
+
+  <span class="role-row__name">
+    <span class="role-row__cn">{role.data.name}</span>
+    <span class="role-row__en mono">{role.data.englishName}</span>
+  </span>
+
+  <span class="role-row__count mono">
+    <strong>{String(count).padStart(2, '0')}</strong>
+    <span>works</span>
+  </span>
+
+  <span class="role-row__thumb" aria-hidden="true">
+    {cover ? (
+      <Media image={cover} alt="" fit="cover" />
+    ) : (
+      <span class="role-row__placeholder"></span>
+    )}
+  </span>
+
+  <span class="role-row__arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .role-row {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr) 6rem 9.5rem 2rem;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.2rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    transition:
+      color 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .role-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .role-row:hover {
+    color: var(--paper);
+    border-color: var(--row-accent);
+  }
+
+  .role-row__number {
+    color: var(--row-accent);
+    align-self: start;
+    padding-top: 0.5rem;
+  }
+
+  .role-row__name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .role-row__cn {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.1vw, 3.3rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .role-row:hover .role-row__cn {
+    transform: translateX(0.35rem);
+  }
+
+  .role-row__en {
+    color: var(--muted);
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+  }
+
+  .role-row__count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .role-row__count strong {
+    color: var(--row-accent);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .role-row__thumb {
+    display: block;
+    height: 5.6rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    opacity: 0.72;
+    transform: translateY(0);
+    transition:
+      opacity 240ms ease,
+      transform 360ms var(--ease-out),
+      border-color 240ms ease;
+  }
+
+  .role-row__thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.75);
+    transition:
+      transform 520ms var(--ease-out),
+      filter 240ms ease;
+  }
+
+  .role-row:hover .role-row__thumb {
+    opacity: 1;
+    transform: translateY(-3px);
+    border-color: var(--row-accent);
+  }
+
+  .role-row:hover .role-row__thumb :global(img) {
+    transform: scale(1.08);
+    filter: saturate(1);
+  }
+
+  .role-row__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(130deg, color-mix(in srgb, var(--row-accent) 20%, transparent), transparent 65%);
+  }
+
+  .role-row__arrow {
+    color: var(--row-accent);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    text-align: right;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .role-row:hover .role-row__arrow {
+    transform: translateX(0.3rem);
+  }
+
+  @media (max-width: 860px) {
+    .role-row {
+      grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+      gap: 0.8rem;
+      padding: 1rem 0;
+    }
+
+    .role-row__thumb {
+      display: none;
+    }
+
+    .role-row__count {
+      justify-self: end;
+    }
+
+    .role-row__arrow {
+      display: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .role-row__cn {
+      font-size: 1.65rem;
+    }
+
+    .role-row__count span {
+      display: none;
+    }
+  }
+</style>

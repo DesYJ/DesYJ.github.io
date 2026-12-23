@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Tag from '../../components/Tag.astro';
+import {
+  getPublishedRoles,
+  getRoleMap,
+  getRoleProjects,
+  getSiteSettings,
+  projectRoleIds,
+  type ProjectEntry,
+  type RoleEntry,
+} from '../../lib/content';
+
+export async function getStaticPaths() {
+  const roles = await getPublishedRoles();
+  return roles.map((role, index) => ({
+    params: { slug: role.id },
+    props: {
+      role,
+      nextRole: roles[(index + 1) % roles.length],
+      total: roles.length,
+    },
+  }));
+}
+
+interface Props {
+  role: RoleEntry;
+  nextRole: RoleEntry;
+  total: number;
+}
+
+const { role, nextRole, total } = Astro.props;
+const [projects, roleMap, site] = await Promise.all([
+  getRoleProjects(role),
+  getRoleMap(),
+  getSiteSettings(),
+]);
+
+const labelsFor = (project: ProjectEntry) =>
+  projectRoleIds(project)
+    .map((slug) => roleMap.get(slug))
+    .filter((item): item is RoleEntry => Boolean(item))
+    .map((item) => ({ name: item.data.name, accent: item.data.accent }));
+---
+
+<BaseLayout
+  title={role.data.name}
+  description={`${role.data.tagline} ${role.data.intro}`}
+  accent={role.data.accent}
+>
+  <section class="role-hero">
+    <div class="container">
+      <a class="role-hero__back mono" href="/#roles">← All roles</a>
+
+      <div class="role-hero__top mono">
+        <span>{String(role.data.order).padStart(2, '0')}</span>
+        <span>/ {String(total).padStart(2, '0')}</span>
+      </div>
+
+      <p class="eyebrow">{role.data.englishName}</p>
+      <h1 class="display role-hero__title">{role.data.name}</h1>
+      <p class="role-hero__tagline">{role.data.tagline}</p>
+      <p class="role-hero__intro">{role.data.intro}</p>
+
+      <div class="role-hero__bottom">
+        <div class="role-hero__tools">
+          {role.data.tools.map((tool) => <Tag label={tool} />)}
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--solid" href="/contact/">联系</a>
+          {site.cvFile && <a class="btn" href={site.cvFile} target="_blank" rel="noreferrer">查看 CV</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section role-work">
+    <div class="container">
+      <div class="role-work__head">
+        <p class="eyebrow">SELECTED PROJECTS</p>
+        <p class="mono">{String(projects.length).padStart(2, '0')} works</p>
+      </div>
+
+      {projects.length > 0 ? (
+        <div class="role-work__grid">
+          {projects.map((project, index) => (
+            <ProjectCard
+              project={project}
+              roleSlug={role.id}
+              labels={labelsFor(project)}
+              index={index}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="role-work__empty">这个角色的项目正在整理中。</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--tight role-capabilities">
+    <div class="container role-capabilities__grid">
+      <div>
+        <p class="eyebrow">CAPABILITIES</p>
+        <h2 class="display role-capabilities__title">What I bring.</h2>
+      </div>
+      <ul class="role-capabilities__list">
+        {role.data.capabilities.map((item, index) => (
+          <li>
+            <span class="mono">{String(index + 1).padStart(2, '0')}</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <a class="role-next" href={`/roles/${nextRole.id}/`}>
+    <span class="container role-next__inner">
+      <span class="mono">Next role</span>
+      <span class="display role-next__name">{nextRole.data.name} →</span>
+    </span>
+  </a>
+</BaseLayout>
+
+<style>
+  .role-hero {
+    padding-top: clamp(2rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .role-hero__back {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .role-hero__back:hover {
+    color: var(--paper);
+  }
+
+  .role-hero__top {
+    display: flex;
+    justify-content: space-between;
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+    color: var(--accent);
+  }
+
+  .role-hero .eyebrow {
+    margin-top: 1.2rem;
+  }
+
+  .role-hero__title {
+    max-width: 12ch;
+    margin-top: 0.6rem;
+    font-size: clamp(4rem, 11vw, 12rem);
+  }
+
+  .role-hero__tagline {
+    max-width: 22ch;
+    margin-top: clamp(1.2rem, 2.5vw, 2rem);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.7vw, 2.7rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+  }
+
+  .role-hero__intro {
+    max-width: 65ch;
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.2vw, 1.14rem);
+    line-height: 1.75;
+  }
+
+  .role-hero__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem 2rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .role-hero__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .role-work__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .role-work__head .eyebrow {
+    color: var(--accent);
+  }
+
+  .role-work__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 4vw, 4.5rem) clamp(1.5rem, 2.5vw, 2.8rem);
+    margin-top: clamp(1.8rem, 4vw, 3.2rem);
+    align-items: start;
+  }
+
+  .role-work__empty {
+    margin-top: 2rem;
+    color: var(--muted);
+  }
+
+  .role-capabilities {
+    border-top: 1px solid var(--line);
+  }
+
+  .role-capabilities__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .role-capabilities__title {
+    margin-top: 1rem;
+    max-width: 9ch;
+    font-size: clamp(2.4rem, 4.8vw, 4.8rem);
+  }
+
+  .role-capabilities__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .role-capabilities__list li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+    letter-spacing: -0.03em;
+  }
+
+  .role-capabilities__list .mono {
+    color: var(--accent);
+    padding-top: 0.35rem;
+    font-size: 0.62rem;
+  }
+
+  .role-next {
+    display: block;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--paper);
+    text-decoration: none;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease;
+  }
+
+  .role-next:hover {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .role-next__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .role-next__name {
+    font-size: clamp(2rem, 4.2vw, 4rem);
+    text-align: right;
+  }
+
+  @media (max-width: 800px) {
+    .role-work__grid,
+    .role-capabilities__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .role-capabilities__grid {
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .role-next__inner {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .role-next__name {
+      text-align: left;
+    }
+  }
+</style>

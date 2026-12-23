@@ -1,0 +1,27 @@
+{
+    "title":  "Contact",
+    "description":  "联系 DesYJ：技术美术、UI/视觉设计、3D/动画与创意开发合作。",
+    "sections":  [
+                     {
+                         "type":  "hero",
+                         "eyebrow":  "CONTACT / 联系",
+                         "title":  "Let\u0027s build\nsomething.",
+                         "subtitle":  "如果你在找技术美术、UI/视觉、3D/动画，或需要把想法做成可运行原型，欢迎来信。请附上项目类型、时间预期和参考。",
+                         "tags":  [
+                                      "PROJECT",
+                                      "INTERNSHIP",
+                                      "COLLABORATION"
+                                  ],
+                         "primaryCta":  {
+                                            "label":  "Email me",
+                                            "url":  "mailto:1060102289@qq.com"
+                                        }
+                     },
+                     {
+                         "type":  "contact",
+                         "title":  "写信或发消息",
+                         "body":  "邮件通常比私信更容易附文件和说明。也可以从 GitHub 或 Bilibili 找到我。"
+                     }
+                 ],
+    "slug":  "contact"
+}

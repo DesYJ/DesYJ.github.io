@@ -1,0 +1,74 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import type { PageSection } from '../../lib/content';
+
+type TimelineSection = Extract<PageSection, { type: 'timeline' }>;
+
+interface Props {
+  section: TimelineSection;
+}
+
+const { section } = Astro.props;
+---
+
+{section.items.length > 0 && (
+  <section class="section timeline">
+    <div class="container">
+      <SectionHeader kicker="TIMELINE" title={section.title} intro={section.intro} />
+
+      <ol class="timeline__list">
+        {section.items.map((item, index) => (
+          <li class="timeline__item reveal" style={`--reveal-delay: ${index * 60}ms`}>
+            <span class="timeline__year mono">{item.year}</span>
+            <div>
+              <h3 class="timeline__title">{item.title}</h3>
+              <p class="timeline__text">{item.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<style>
+  .timeline__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline__year {
+    color: var(--accent);
+    padding-top: 0.35rem;
+  }
+
+  .timeline__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.1vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .timeline__text {
+    max-width: 68ch;
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 640px) {
+    .timeline__item {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+  }
+</style>

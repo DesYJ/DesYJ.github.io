@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/Tag.astro';
+import { getPublishedNotes, notePath } from '../../lib/content';
+import { formatDate } from '../../lib/format';
+
+const notes = await getPublishedNotes();
+const archiveCount = notes.filter((note) => note.data.legacy).length;
+---
+
+<BaseLayout title="Notes" description="DesYJ 的笔记：旧站存档、项目复盘和过程中的想法。">
+  <section class="notes-page">
+    <div class="container">
+      <div class="notes-page__head">
+        <p class="eyebrow">NOTES / 存档与过程</p>
+        <h1 class="display notes-page__title">Notes.</h1>
+        <p class="notes-page__intro">
+          旧站文章、项目复盘和过程中的想法。迁移的旧文章保留原始日期，并标记为存档。
+        </p>
+        <p class="mono notes-page__meta">
+          {notes.length} notes · {archiveCount} archive
+        </p>
+      </div>
+
+      <div class="notes-page__list">
+        {notes.map((note, index) => (
+          <article class="note-row reveal" style={`--reveal-delay: ${index * 45}ms`}>
+            <a href={notePath(note)}>
+              <div class="note-row__side">
+                <time class="mono" datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>
+                {note.data.legacy && <span class="note-row__badge mono">存档</span>}
+              </div>
+
+              <div class="note-row__main">
+                <h2 class="note-row__title">{note.data.title}</h2>
+                <p class="note-row__excerpt">{note.data.excerpt}</p>
+                {note.data.tags.length > 0 && (
+                  <div class="note-row__tags">
+                    {note.data.tags.map((tag) => <Tag label={tag} />)}
+                  </div>
+                )}
+              </div>
+
+              <span class="note-row__arrow mono" aria-hidden="true">Read →</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notes-page {
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: clamp(4rem, 8vw, 8rem);
+  }
+
+  .notes-page__head {
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .notes-page__title {
+    margin-top: 0.9rem;
+    font-size: clamp(4rem, 12vw, 12rem);
+  }
+
+  .notes-page__intro {
+    max-width: 58ch;
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: clamp(1.02rem, 1.3vw, 1.2rem);
+    line-height: 1.75;
+  }
+
+  .notes-page__meta {
+    margin-top: 1.5rem;
+    color: var(--dim);
+  }
+
+  .note-row {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .note-row a {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 1.4rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .note-row__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding-top: 0.3rem;
+    color: var(--dim);
+  }
+
+  .note-row__badge {
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.58rem;
+  }
+
+  .note-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    transition:
+      color 200ms ease,
+      transform 220ms var(--ease-out);
+  }
+
+  .note-row a:hover .note-row__title {
+    color: var(--accent);
+    transform: translateX(0.35rem);
+  }
+
+  .note-row__excerpt {
+    max-width: 65ch;
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .note-row__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .note-row__arrow {
+    align-self: end;
+    color: var(--accent);
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .note-row a {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .note-row__side {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .note-row__arrow {
+      justify-self: start;
+    }
+  }
+</style>

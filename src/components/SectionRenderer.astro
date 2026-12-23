@@ -1,0 +1,64 @@
+---
+import Hero from './blocks/Hero.astro';
+import RoleIndex from './blocks/RoleIndex.astro';
+import FeaturedWork from './blocks/FeaturedWork.astro';
+import Statement from './blocks/Statement.astro';
+import Process from './blocks/Process.astro';
+import Quote from './blocks/Quote.astro';
+import NotesStrip from './blocks/NotesStrip.astro';
+import AboutStrip from './blocks/AboutStrip.astro';
+import Contact from './blocks/Contact.astro';
+import MediaBreak from './blocks/MediaBreak.astro';
+import Timeline from './blocks/Timeline.astro';
+import Toolkit from './blocks/Toolkit.astro';
+import {
+  getProjectMap,
+  getRoleCards,
+  getRoleMap,
+  type PageSection,
+  type SiteSettings,
+} from '../lib/content';
+
+interface Props {
+  sections: PageSection[];
+  site: SiteSettings;
+}
+
+const { sections, site } = Astro.props;
+const [roleCards, projectMap, roleMap] = await Promise.all([
+  getRoleCards(),
+  getProjectMap(),
+  getRoleMap(),
+]);
+---
+
+{sections.map((section) => {
+  switch (section.type) {
+    case 'hero':
+      return <Hero section={section} projectMap={projectMap} />;
+    case 'roleIndex':
+      return <RoleIndex section={section} roleCards={roleCards} />;
+    case 'featuredWork':
+      return <FeaturedWork section={section} projectMap={projectMap} roleMap={roleMap} />;
+    case 'statement':
+      return <Statement section={section} />;
+    case 'process':
+      return <Process section={section} />;
+    case 'quote':
+      return <Quote section={section} />;
+    case 'notesStrip':
+      return <NotesStrip section={section} />;
+    case 'aboutStrip':
+      return <AboutStrip section={section} />;
+    case 'contact':
+      return <Contact section={section} site={site} />;
+    case 'mediaBreak':
+      return <MediaBreak section={section} />;
+    case 'timeline':
+      return <Timeline section={section} />;
+    case 'toolkit':
+      return <Toolkit section={section} />;
+    default:
+      return null;
+  }
+})}

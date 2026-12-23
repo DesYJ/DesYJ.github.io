@@ -1,0 +1,107 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  label?: string;
+  poster?: string;
+}
+
+const { src, title, label = '播放', poster } = Astro.props;
+---
+
+<div class="media-facade" data-media-facade data-src={src} data-title={title}>
+  {poster && (
+    <img class="media-facade__poster" src={poster} alt="" loading="lazy" decoding="async" />
+  )}
+  <button class="media-facade__button" type="button" aria-label={`${label}：${title}`}>
+    <span class="media-facade__icon" aria-hidden="true">&gt;</span>
+    <span class="mono">{label}</span>
+  </button>
+</div>
+
+<style>
+  .media-facade {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background:
+      radial-gradient(700px 300px at 50% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+      var(--surface);
+  }
+
+  .media-facade__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    filter: saturate(0.8);
+  }
+
+  .media-facade__button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.9rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--paper);
+    background: rgba(11, 12, 15, 0.62);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .media-facade__button:hover {
+    background: var(--paper);
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .media-facade__icon {
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1px solid currentColor;
+    font-size: 0.7rem;
+  }
+
+  .media-facade :global(.media-facade__iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-media-facade]').forEach((facade) => {
+    const button = facade.querySelector<HTMLButtonElement>('button');
+    const src = facade.dataset.src;
+    if (!button || !src) return;
+
+    button.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = facade.dataset.title ?? 'Embedded media';
+      iframe.loading = 'lazy';
+      iframe.className = 'media-facade__iframe';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      facade.replaceChildren(iframe);
+    });
+  });
+</script>

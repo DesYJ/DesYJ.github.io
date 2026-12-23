@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import NoteArticle from '../../../../components/NoteArticle.astro';
+import { getPublishedNotes, type NoteEntry } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const notes = await getPublishedNotes();
+  return notes
+    .filter((note) => note.data.legacy && note.data.legacyPath)
+    .map((note) => {
+      const parts = (note.data.legacyPath ?? '').replace(/^\/|\/$/g, '').split('/');
+      return {
+        params: {
+          year: parts[0],
+          month: parts[1],
+          day: parts[2],
+          slug: parts[3],
+        },
+        props: { note },
+      };
+    });
+}
+
+interface Props {
+  note: NoteEntry;
+}
+
+const { note } = Astro.props;
+---
+
+<BaseLayout
+  title={note.data.title}
+  description={note.data.excerpt}
+  type="article"
+  accent="cyan">
+  <NoteArticle note={note} />
+</BaseLayout>
