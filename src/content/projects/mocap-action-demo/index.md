@@ -1,9 +1,10 @@
 ---
-slug: "mocap-action-demo"
+slug: mocap-action-demo
 title: Mocap Action Demo / 动作识别与实时动捕系统
 year: 2026
 type: 课程项目 / 小组
 status: published
+reviewed: false
 featured: true
 order: 1
 roles:
@@ -11,7 +12,7 @@ roles:
   - modeling
   - code
   - ai
-cover: ./cover.png
+cover: unity-lighting.png
 coverAlt: Unity 场景中由实时骨架驱动的 VRM 角色
 summary: 把摄像头或视频里的骨架动作，实时映射到 Unity 里的 VRM 角色。
 roleOverrides:
@@ -44,7 +45,6 @@ credits:
     role: VRM 角色素材（personal non-profit, credit required）
   - name: MediaPipe / Unity / UniVRM
     role: 开源工具
-links: []
 outcome: 课程设计链路已跑通：Python 端完成识别与骨架发送，Unity 端完成 VRM 实时驱动。
 ---
 
