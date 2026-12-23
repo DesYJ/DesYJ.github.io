@@ -16,6 +16,10 @@ capabilities:
   - 组件与状态
   - 可读性
 projectOrder:
+  - fffox
+  - ooo
+  - building-speak
+  - projectforge
   - attention-tray-ui
   - yolo26-vehicle-detection
 status: published

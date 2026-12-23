@@ -38,6 +38,21 @@
       "items": [
         {
           "year": "2026",
+          "title": "匠心 / ProjectForge",
+          "description": "主页面、锻造台、药剂工坊与魔女角色的 UI 和美术资源。"
+        },
+        {
+          "year": "2026",
+          "title": "建筑自证记 / Building Speak",
+          "description": "省计算机设计大赛作品，负责全部前端 UI、美术风格和动画。"
+        },
+        {
+          "year": "2026",
+          "title": "本草药鉴",
+          "description": "5 人团队项目：中草药图像识别、模型训练与移动端知识库。"
+        },
+        {
+          "year": "2026",
           "title": "ComfyUI 工作流",
           "description": "把 MOSS 多图合成、Anima 线稿和 RealVisXL 产品图整理成可复用的本地工作流。"
         },
@@ -55,6 +70,11 @@
           "year": "2026",
           "title": "注意力账本",
           "description": "用 C# / WPF 做常驻托盘的注意力记录工具，并设计深色界面与主题包。"
+        },
+        {
+          "year": "2025",
+          "title": "ffFox / BOOOM GameJam",
+          "description": "和 FrostMint 两人完成像素策略游戏，负责全部美术、UI 与动画。"
         },
         {
           "year": "2025",

@@ -17,6 +17,7 @@
     "check": "astro check",
     "validate:content": "node --no-warnings scripts/validate-content.mjs",
     "admin:sync": "node --no-warnings scripts/sync-admin.mjs",
+    "make:cv": "node --no-warnings scripts/make-cv.mjs",
     "verify": "pnpm validate:content && pnpm check && pnpm build"
   },
   "dependencies": {

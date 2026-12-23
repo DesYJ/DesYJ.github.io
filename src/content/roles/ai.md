@@ -21,5 +21,6 @@ projectOrder:
   - comfyui-workflow
   - mocap-action-demo
   - yolo26-vehicle-detection
+  - herb
 status: published
 ---

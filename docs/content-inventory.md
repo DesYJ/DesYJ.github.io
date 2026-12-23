@@ -14,8 +14,14 @@
 | 霜叶像素角色动画 | 动画、绘画 | 旧博客图片 `DesYJ/img` | 已填 |
 | Sucklood 独立游戏项目排期 | 平面 / PS 排版 | 旧博客图片 `DesYJ/img` | 已填 |
 | ComfyUI 工作流 / MOSS 多图合成与 Anima 线稿 | AI 调优 | `L:\ComfyUI_MOSS_041\ComfyUI\user\default\workflows` 与 `output` | 已填 |
+| ffFox / 像素策略游戏 | UI、动画、绘画 | `K:\desktop\fffox` 与 Gcores 公开页 | 已填 |
+| 口口口 / 2D 平台解谜 | UI、动画、绘画 | `K:\zyj\项目\向量的名字\口口口`、`K:\desktop\moni` | 已填 |
+| 建筑自证记 / Building Speak | UI、动画、绘画 | `K:\zyj\项目\计算机设计\build-speak`、`BSUI` 与演示 PPT | 已填 |
+| 匠心 / ProjectForge | UI、绘画 | `K:\zyj\项目\匠心` | 已填 |
+| 本草药鉴 / 中草药图像识别与使用指南 | AI 调优 | `K:\zyj\项目\AI小垃圾比赛\本草药鉴` 的报告与 PPT | 已填 |
+| Moni / 独立 2D 平台跳跃练习 | 代码、绘画、动画 | `K:\desktop\moni` | 已填 |
 
-每个已发布职业至少有一个项目。七个职业顺序：UI → 动画 → 建模 → 绘画 → 代码 → AI 调优 → 平面/PS 排版。AI 调优由 Mocap 的模型对比/调参、YOLO26 的训练评测和 ComfyUI 工作流三个项目组成。
+每个已发布职业至少有一个项目。七个职业顺序：UI → 动画 → 建模 → 绘画 → 代码 → AI 调优 → 平面/PS 排版。AI 调优由 ComfyUI、Mocap、YOLO26 和本草药鉴四个项目组成。
 
 ## 旧文章
 
@@ -27,7 +33,7 @@
 - GitHub：<https://github.com/DesYJ>
 - Bilibili：<https://space.bilibili.com/293733613>
 - 可接状态：已填写
-- CV 文件：已找到旧简历，但包含隐私字段，**未发布**；当前不显示下载入口
+- CV 文件：已发布脱敏版 PDF：`/media/site/cv.pdf`（源文件 `scripts/cv/resume.html`，用 `pnpm make:cv` 重新生成）。包含电话、邮箱与作品集链接；不包含家庭住址、出生年月和学号。
 - 默认 OG 图：**已停用**。About 页的 OG 画框与 `site.ogImage` 均已移除；`public/media/site/og.jpg` 仅备份在本地 `docs/qa/og-disabled-2026-12-23.jpg`，公开站不再使用。项目页仍使用各自封面的分享图。
 - Logo：当前用文字标识，不单独放图片
 
@@ -41,7 +47,6 @@
 
 ## 还没补齐
 
-- 用户本人 CV（PDF）：已找到 `K:\zyj\学校作业\2412402170507张粤爵求职简历.docx`，含电话、住址、出生年月等隐私字段，暂不发布；需要脱敏后再做成站点 CV。
 - 可选头像 / 个人照片
 - 更多真实项目与每个项目的视频 / 3D 外链
 - 最终文案与项目年份确认

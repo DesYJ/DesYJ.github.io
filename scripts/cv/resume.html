@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>张粤爵 / DesYJ — 简历</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e8e5dc; }
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: #16191f;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      padding: 14mm 16mm 12mm;
+      background: #fbfaf6;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12mm;
+      padding-bottom: 5mm;
+      border-bottom: 1.3pt solid #1c222b;
+    }
+    .name {
+      font-size: 31pt;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .name span { color: #0b7285; }
+    .headline {
+      margin-top: 3mm;
+      font-size: 9.5pt;
+      letter-spacing: 0.16em;
+      color: #53606c;
+      text-transform: uppercase;
+    }
+    .contact {
+      text-align: right;
+      font-size: 8.5pt;
+      line-height: 1.75;
+      color: #39434e;
+      white-space: nowrap;
+    }
+    .contact b { font-weight: 700; color: #11151a; }
+    .contact .links { color: #0b7285; }
+    .section { margin-top: 7mm; }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+      margin: 0 0 2.5mm;
+      font-size: 8.5pt;
+      letter-spacing: 0.16em;
+      color: #0b7285;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: #d8d4c8;
+    }
+    .profile {
+      margin: 0;
+      font-size: 9.8pt;
+      line-height: 1.8;
+      color: #29323c;
+    }
+    .profile strong { color: #0b7285; }
+    .job {
+      padding: 0 0 3.2mm;
+      margin-bottom: 3.2mm;
+      border-bottom: 0.5pt solid #e1ddd3;
+    }
+    .job:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4mm;
+    }
+    .job-title {
+      font-size: 11.2pt;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .job-meta {
+      flex-shrink: 0;
+      font-size: 8pt;
+      color: #6a7480;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .job-role {
+      margin-top: 1mm;
+      font-size: 8.8pt;
+      color: #0b7285;
+      font-weight: 600;
+    }
+    .job p {
+      margin: 1.5mm 0 0;
+      font-size: 9.2pt;
+      line-height: 1.62;
+      color: #29323c;
+    }
+    ul {
+      margin: 1.4mm 0 0;
+      padding-left: 4.5mm;
+    }
+    li {
+      margin: 0.8mm 0 0;
+      font-size: 9.2pt;
+      line-height: 1.6;
+      color: #29323c;
+    }
+    li::marker { color: #0b7285; }
+    .metrics {
+      color: #0b7285;
+      font-weight: 700;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7mm;
+    }
+    .two-col h3 {
+      margin: 0 0 1.5mm;
+      font-size: 9.6pt;
+      font-weight: 800;
+    }
+    .plain {
+      font-size: 9pt;
+      line-height: 1.72;
+      color: #29323c;
+    }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 34mm 1fr;
+      gap: 3mm;
+      padding: 1.4mm 0;
+      font-size: 9.2pt;
+      line-height: 1.55;
+      border-bottom: 0.5pt solid #ebe7dd;
+    }
+    .skill-row:last-child { border-bottom: 0; }
+    .skill-label {
+      font-size: 8pt;
+      letter-spacing: 0.08em;
+      color: #6a7480;
+      padding-top: 0.6mm;
+    }
+    .skill-value { color: #29323c; }
+    .foot {
+      position: absolute;
+      left: 16mm;
+      right: 16mm;
+      bottom: 7mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.3pt;
+      color: #8a929b;
+      letter-spacing: 0.05em;
+    }
+    .callout {
+      padding: 3.3mm 4mm;
+      border-left: 2pt solid #0b7285;
+      background: #f0ede4;
+      font-size: 9.2pt;
+      line-height: 1.65;
+    }
+    .page-break { page-break-before: always; }
+    @media print {
+      html, body { background: #fbfaf6; }
+      .page { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="topline">
+      <div>
+        <div class="name">张粤爵 <span>/ DesYJ</span></div>
+        <div class="headline">Game Art · Technical Artist · AI Workflow</div>
+      </div>
+      <div class="contact">
+        <div><b>13790695506</b></div>
+        <div>1060102289@qq.com</div>
+        <div><a class="links" href="https://desyj.github.io/">desyj.github.io</a> · <a class="links" href="https://github.com/DesYJ">github.com/DesYJ</a></div>
+        <div>广东 · 东莞 · 本科在读</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Profile / 个人简介</h2>
+      <p class="profile">
+        游戏美术 / 技术美术方向的多栖创作者，既能画角色、场景和 UI，也能用 <strong>Unity、C#、Python</strong> 把玩法、工具和表现做出来。做过 BOOOM GameJam、UGDAP 跨校实训、省计算机设计大赛和课程项目；近期把 <strong>模型训练调参</strong>与 <strong>ComfyUI 工作流</strong>纳入实际作品。习惯用可运行 Demo、截图和指标验收结果，而不是只交一张图。
+      </p>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Selected Game &amp; Art Projects / 代表项目</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">ffFox / 像素策略游戏</div>
+          <div class="job-meta">2025 · 机核 BOOOM GameJam · 2 人</div>
+        </div>
+        <div class="job-role">美术 / UI / 动画</div>
+        <ul>
+          <li>负责全部美术资源：像素角色、场景、敌人、道具、标题画面、HUD 和 UI 动效；与 FrostMint 在 GameJam 限制内完成可玩版本。</li>
+          <li>游戏在 Gcores 公开，页面标注 Des_YJ 为美术；用“玩家协助主角”的狐狸助手机制做过一套完整的教学与失败反馈界面。</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">口口口 / 2D 平台解谜</div>
+          <div class="job-meta">2026 · UGDAP 第二期实训 · 团队</div>
+        </div>
+        <div class="job-role">前端 UI / 美术风格 / 角色动画</div>
+        <ul>
+          <li>负责启动菜单、游戏 HUD、按钮、整体界面风格，以及主角、场景方块、道具和可交互元素的绘制与帧动画。</li>
+          <li>在跨校团队中统一像素比例、青绿/粉白配色和界面反馈；本地保留可运行的 <span class="metrics">OOO-Pro</span> 构建与角色资源。</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">建筑自证记 / Building Speak</div>
+          <div class="job-meta">2026 · 广东省计算机设计大赛 · 团队</div>
+        </div>
+        <div class="job-role">全部前端 UI / 美术风格 / 动画</div>
+        <ul>
+          <li>以古代建筑、衙门查案为背景，负责卷宗、竹简按钮、取证与庭辩界面，以及官员、小人物、陈府、监狱等角色和场景。</li>
+          <li>用做旧纸张、墨迹和官署配色统一界面；动效集中在翻页、展开、出示证据和角色反应，服务叙事而不堆砌。</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">匠心 / ProjectForge</div>
+          <div class="job-meta">2026 · Unity 游戏项目 · 团队</div>
+        </div>
+        <div class="job-role">UI / 角色与场景美术</div>
+        <ul>
+          <li>负责“铸魂熔心”主页面、锻造台、任务栏、物品格、药剂工坊的界面组织和羊皮纸风格。</li>
+          <li>完成魔女角色、武器、图标、道具和 360+ 张 UI/角色/场景素材；本地有可运行构建和 4K 主视觉。</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">Moni / 独立 2D 平台跳跃练习</div>
+          <div class="job-meta">2026 · 个人项目 · Unity</div>
+        </div>
+        <div class="job-role">策划 / 编程 / 美术 / 动画</div>
+        <ul>
+          <li>独立完成角色移动、跳跃、碰撞、简单关卡与像素角色/场景；把角色 walk/jump 动画和背景拆成可复用资源。</li>
+          <li>用这个项目熟悉 Unity 2D 的整体流程，并开始把美术工具和代码放进同一条制作链路。</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="foot"><span>Portfolio CV · 2026.12</span><span>1 / 2</span></div>
+  </section>
+
+  <section class="page">
+    <div class="section">
+      <h2 class="section-title">Technical Art &amp; AI Projects / 技术美术与 AI</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">Mocap Action Demo / 动作识别与实时动捕</div>
+          <div class="job-meta">2026 · 机器学习课程设计 · 小组</div>
+        </div>
+        <div class="job-role">识别端 / 实时链路 / Unity VRM 展示</div>
+        <ul>
+          <li>用 MediaPipe 提取 <span class="metrics">33 个</span>人体骨架关键点，Python 端做特征和动作分类，UDP 发送到 Unity 6 + UniVRM 实时驱动角色。</li>
+          <li>比较 KNN / SVM / 决策树 / 随机森林 / 逻辑回归 / MLP 等分类器；项目记录 <span class="metrics">5 类</span>自采初步模型、<span class="metrics">51 项</span> pytest 和端到端演示。</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">道路车辆检测与计数系统</div>
+          <div class="job-meta">2026 · 课程项目 · 第 3 组</div>
+        </div>
+        <div class="job-role">YOLO26 训练评测 / ONNX 推理 / WPF 界面</div>
+        <ul>
+          <li>做四类车辆的目标检测与越线计数；四类测试 <span class="metrics">mAP50 0.7228</span>、mAP50-95 0.5649，越线计数真值 116 辆、系统 91 辆，MAE 13.75。</li>
+          <li>把训练、数据、ONNX 推理与 WPF 桌面端串起来；项目保留 <span class="metrics">23 项</span>单元测试，也记录漏检、多计和 CPU 延迟问题。</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">ComfyUI 工作流 / MOSS 多图合成与 Anima 线稿</div>
+          <div class="job-meta">2026 · 个人实验 · 本地工作流</div>
+        </div>
+        <div class="job-role">ComfyUI 工作流搭建 / 版本整理</div>
+        <ul>
+          <li>在本地保存 <span class="metrics">11 个</span>工作流 JSON：Anima 线稿优化、MOSS 插画、多图换装/风格/动作参考、Qwen 起稿 + MOSS 精修、RealVisXL 产品图。</li>
+          <li>将参考图、起稿、精修和输出目录分开，按用途命名工作流；画廊图像由工作流生成并标注为 AI 图。</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">本草药鉴 / 中草药图像识别与使用指南</div>
+          <div class="job-meta">2026 · AI 竞赛 · 5 人团队</div>
+        </div>
+        <div class="job-role">团队成员 / 模型与演示系统</div>
+        <ul>
+          <li>团队约 150 类中草药数据；项目报告记录 ConvNeXt-Tiny + MobileNetV2 双流骨干、两阶段迁移学习、孪生网络对比学习和 100 轮训练。</li>
+          <li>报告称量化模型约 <span class="metrics">15 MB</span>，目标移动端 500 ms 内推理；我按团队项目参与，具体分工以团队记录为准。</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Education / 教育背景</h2>
+      <div class="two-col">
+        <div>
+          <h3>广东理工学院 · 人工智能</h3>
+          <div class="plain">本科在读 · 2024.09–2028.06</div>
+        </div>
+        <div class="plain">
+          相关课程：机器学习、神经网络与深度学习、计算机视觉、数据结构与算法、操作系统、数据库、计算机网络、Python、C#。
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Awards &amp; Publication / 奖项与论文</h2>
+      <div class="two-col">
+        <ul>
+          <li>人工智能创意赛 · 校二等奖 · 2026.05</li>
+          <li>计算机设计大赛 · 校二等奖 · 2026.04</li>
+          <li>“高科之星”AI 创新挑战赛 · 院二等奖 · 2026.06</li>
+        </ul>
+        <p class="plain">
+          论文《基于 Unity3D 的“火之子”冒险闯关游戏的设计与实现》已录用，第五作者；拟于《电脑编程技巧与维护》2026.10 刊发。
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Tools / 工具与能力</h2>
+      <div class="skill-row">
+        <div class="skill-label">游戏 / 美术</div>
+        <div class="skill-value">Unity · Photoshop · SAI / SAI2 · CSP · Aseprite · Flash / Animate · Spine · Blender · VRoid · After Effects · Storyboard · Illustrator</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">编程 / AI</div>
+        <div class="skill-value">C# · Python · PyTorch · scikit-learn · ONNX Runtime · OpenCV · YOLO · ComfyUI · WPF / .NET · Git</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">工作方式</div>
+        <div class="skill-value">把 UI / 美术 / 动画 / 代码放在同一条制作链路；先做可运行闭环，再用截图、指标和真实使用复盘。</div>
+      </div>
+    </div>
+
+    <div class="foot"><span>Portfolio CV · 2026.12</span><span>2 / 2</span></div>
+  </section>
+</body>
+</html>

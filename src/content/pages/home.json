@@ -15,7 +15,7 @@
                                       "CODE",
                                       "AI"
                                   ],
-                         "featuredProject":  "mocap-action-demo",
+                         "featuredProject":  "projectforge",
                          "primaryCta":  {
                                             "label":  "View work",
                                             "url":  "/work/"
@@ -36,11 +36,15 @@
                          "intro":  "近期的项目、技术美术实验与角色练习。",
                          "variant":  "mosaic",
                          "projects":  [
+                                          "fffox",
+                                          "projectforge",
+                                          "building-speak",
+                                          "ooo",
                                           "mocap-action-demo",
-                                          "vroid-knight",
-                                          "character-studies",
                                           "attention-tray-ui",
                                           "yolo26-vehicle-detection",
+                                          "vroid-knight",
+                                          "character-studies",
                                           "snow-leaf-animation"
                                       ]
                      },

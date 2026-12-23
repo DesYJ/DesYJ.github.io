@@ -23,5 +23,6 @@ projectOrder:
   - mocap-action-demo
   - yolo26-vehicle-detection
   - attention-tray-ui
+  - moni
 status: published
 ---

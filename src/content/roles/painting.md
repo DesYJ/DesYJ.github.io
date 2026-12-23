@@ -17,6 +17,12 @@ capabilities:
   - 情绪表达
 projectOrder:
   - character-studies
+  - vroid-knight
   - snow-leaf-animation
+  - fffox
+  - ooo
+  - building-speak
+  - projectforge
+  - moni
 status: published
 ---

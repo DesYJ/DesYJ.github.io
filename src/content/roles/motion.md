@@ -17,7 +17,11 @@ capabilities:
   - 角色驱动
   - 实时演示
 projectOrder:
-  - snow-leaf-animation
+  - fffox
+  - ooo
+  - building-speak
   - mocap-action-demo
+  - snow-leaf-animation
+  - moni
 status: published
 ---
