@@ -15,15 +15,19 @@
 
 这个模式依赖 Chromium 的 File System Access API。Firefox、Safari 不支持。
 
-### GitHub 模式
+### GitHub 模式（其他电脑 / 线上后台）
 
-1. 用 GitHub 账号或“使用访问令牌登录”登录。
-2. 推荐 fine-grained PAT，只授权 `DesYJ/DesYJ.github.io` 一个仓库：
+1. 直接在任意电脑打开 <https://desyj.github.io/admin/index.html>，不需要克隆仓库或运行 `pnpm dev`。
+2. 点“使用访问令牌登录”。
+3. 用 GitHub 的 fine-grained PAT，只授权 `DesYJ/DesYJ.github.io` 一个仓库：
    - Contents：Read and write
    - Metadata：Read
-3. 保存会直接提交到 `public/admin/config.yml` 里配置的分支（当前是 `main`），并触发 GitHub Actions。
+   - 不启用 Editorial Workflow 时不需要 Pull requests
+4. 保存会直接提交到 `public/admin/config.yml` 里配置的分支（当前是 `main`），并触发 GitHub Actions。
 
-令牌只保存在浏览器本地存储，不进仓库。公共电脑上用完请退出登录。
+令牌只保存在浏览器本地存储，不进仓库。公共电脑上用完请退出登录，丢失时到 GitHub 撤销。
+
+> GitHub Pages 没有内置 OAuth 代理，所以当前隐藏了“使用 GitHub 按钮登录”的默认 Netlify OAuth 按钮，只保留访问令牌登录。若以后需要“用 GitHub 账号一键登录”，需要单独部署 Cloudflare Workers 上的 Sveltia CMS Authenticator 并注册 GitHub App；这是另一项部署工作。
 
 ## 保存与发布
 

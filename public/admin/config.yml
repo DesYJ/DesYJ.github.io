@@ -4,6 +4,8 @@ backend:
   name: github
   repo: DesYJ/DesYJ.github.io
   branch: main
+  # GitHub Pages has no OAuth proxy; use a fine-grained token from any computer.
+  auth_methods: [token]
   commit_messages:
     create: 'cms: create {{collection}} {{slug}}'
     update: 'cms: update {{collection}} {{slug}}'
