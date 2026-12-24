@@ -13,7 +13,8 @@
     </script>
     <script src="./vendor/sveltia-cms.js"></script>
     <script>
-      if (window.CMS?.registerCustomPage) {
+      // Only show local-only tools when the dev server is on this machine.
+      if (['localhost', '127.0.0.1'].includes(location.hostname) && window.CMS?.registerCustomPage) {
         window.CMS.registerCustomPage({
           id: 'design-import',
           label: '导入 PSD / Figma',
